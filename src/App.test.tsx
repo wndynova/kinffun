@@ -93,10 +93,16 @@ describe('Kinffun App Shell Integration', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /tap to play/i }));
 
-    // Island 1 unlocked, Islands 2 & 3 locked
-    expect(screen.getByTestId('island-pin-phonics_bay')).toHaveAttribute('data-locked', 'false');
-    expect(screen.getByTestId('island-pin-number_meadow')).toHaveAttribute('data-locked', 'true');
-    expect(screen.getByTestId('island-pin-wonder_woods')).toHaveAttribute('data-locked', 'true');
+    // Island 1 unlocked, Islands 2 & 3 locked — all remain centered on path coordinates
+    const pin1 = screen.getByTestId('island-pin-phonics_bay');
+    const pin2 = screen.getByTestId('island-pin-number_meadow');
+    const pin3 = screen.getByTestId('island-pin-wonder_woods');
+    expect(pin1).toHaveAttribute('data-locked', 'false');
+    expect(pin2).toHaveAttribute('data-locked', 'true');
+    expect(pin3).toHaveAttribute('data-locked', 'true');
+    expect(pin1.style.transform).toBe('translate(-50%, -50%)');
+    expect(pin2.style.transform).toBe('translate(-50%, -50%)');
+    expect(pin3.style.transform).toBe('translate(-50%, -50%)');
 
     // Clicking locked Island 2 stays on Island Map and shows friendly notice
     fireEvent.click(screen.getByTestId('island-pin-number_meadow'));

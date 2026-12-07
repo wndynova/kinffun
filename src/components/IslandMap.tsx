@@ -272,73 +272,80 @@ export function IslandMap({
               aria-disabled={!isUnlocked}
               onClick={() => handleIslandTap(island.id)}
               className={`${
-                isUnlocked ? 'anim-float cursor-pointer' : 'cursor-not-allowed'
-              } ${
-                isWobbling ? 'anim-wobble' : ''
-              } absolute z-20 flex flex-col items-center focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 rounded-3xl`}
+                isUnlocked ? 'cursor-pointer' : 'cursor-not-allowed'
+              } absolute z-20 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 rounded-3xl`}
               style={{
                 left: `${island.mapPosition.leftPct}%`,
                 top: `${island.mapPosition.topPct}%`,
-                animationDelay: isUnlocked ? `${(island.order - 1) * 0.35}s` : undefined,
+                transform: 'translate(-50%, -50%)',
               }}
             >
               <div
-                className={`relative w-[72px] h-[72px] rounded-[22px] p-1 bg-white border-[3px] overflow-hidden transition ${
-                  !isUnlocked
-                    ? 'border-slate-200 opacity-80 grayscale-[45%]'
-                    : isNextActive
-                      ? 'anim-halo border-[#FFD447]'
-                      : isCompleted
-                        ? 'border-emerald-400'
-                        : 'border-white'
+                className={`flex flex-col items-center ${isUnlocked ? 'anim-float' : ''} ${
+                  isWobbling ? 'anim-wobble' : ''
                 }`}
                 style={{
-                  ['--pin-shadow' as string]: isUnlocked ? island.shadowColor : '#64748B',
-                  boxShadow: isUnlocked
-                    ? `0 5px 0 ${island.shadowColor}, 0 10px 18px rgba(0,0,0,0.32)`
-                    : '0 4px 0 #64748B, 0 8px 14px rgba(0,0,0,0.22)',
+                  animationDelay: isUnlocked ? `${(island.order - 1) * 0.35}s` : undefined,
                 }}
               >
-                <AssetArtwork
-                  assetKey={island.pinAsset}
-                  alt={island.name}
-                  className="w-full h-full object-cover rounded-[16px]"
-                />
-                {!isUnlocked && (
-                  <div className="absolute inset-0 bg-slate-900/25 flex items-center justify-center rounded-[18px]">
-                    <span className="w-8 h-8 rounded-full bg-white/95 text-slate-700 shadow flex items-center justify-center">
-                      <LockIcon className="w-4 h-4" />
-                    </span>
-                  </div>
-                )}
-                <span
-                  className="absolute -top-0.5 -right-0.5 w-6 h-6 rounded-full text-white text-[11px] font-extrabold border-2 border-white flex items-center justify-center"
+                <div
+                  className={`relative w-[72px] h-[72px] rounded-[22px] p-1 bg-white border-[3px] overflow-hidden transition ${
+                    !isUnlocked
+                      ? 'border-slate-200 opacity-80 grayscale-[45%]'
+                      : isNextActive
+                        ? 'anim-halo border-[#FFD447]'
+                        : isCompleted
+                          ? 'border-emerald-400'
+                          : 'border-white'
+                  }`}
                   style={{
-                    background: !isUnlocked
-                      ? '#64748B'
-                      : isCompleted
-                        ? '#16A34A'
-                        : island.accentColor,
+                    ['--pin-shadow' as string]: isUnlocked ? island.shadowColor : '#64748B',
+                    boxShadow: isUnlocked
+                      ? `0 5px 0 ${island.shadowColor}, 0 10px 18px rgba(0,0,0,0.32)`
+                      : '0 4px 0 #64748B, 0 8px 14px rgba(0,0,0,0.22)',
                   }}
                 >
-                  {isCompleted ? (
-                    <CheckIcon className="w-3.5 h-3.5" />
-                  ) : !isUnlocked ? (
-                    <LockIcon className="w-3 h-3" />
-                  ) : (
-                    island.order
+                  <AssetArtwork
+                    assetKey={island.pinAsset}
+                    alt={island.name}
+                    className="w-full h-full object-cover rounded-[16px]"
+                  />
+                  {!isUnlocked && (
+                    <div className="absolute inset-0 bg-slate-900/25 flex items-center justify-center rounded-[18px]">
+                      <span className="w-8 h-8 rounded-full bg-white/95 text-slate-700 shadow flex items-center justify-center">
+                        <LockIcon className="w-4 h-4" />
+                      </span>
+                    </div>
                   )}
+                  <span
+                    className="absolute -top-0.5 -right-0.5 w-6 h-6 rounded-full text-white text-[11px] font-extrabold border-2 border-white flex items-center justify-center"
+                    style={{
+                      background: !isUnlocked
+                        ? '#64748B'
+                        : isCompleted
+                          ? '#16A34A'
+                          : island.accentColor,
+                    }}
+                  >
+                    {isCompleted ? (
+                      <CheckIcon className="w-3.5 h-3.5" />
+                    ) : !isUnlocked ? (
+                      <LockIcon className="w-3 h-3" />
+                    ) : (
+                      island.order
+                    )}
+                  </span>
+                </div>
+                <span
+                  className="mt-1 px-3 py-0.5 rounded-full text-xs font-extrabold text-white shadow-md whitespace-nowrap"
+                  style={{
+                    background: isUnlocked ? island.shadowColor : '#64748B',
+                    border: '2px solid #FFF',
+                  }}
+                >
+                  {island.name}
                 </span>
               </div>
-              <span
-                className="mt-1 px-3 py-0.5 rounded-full text-xs font-extrabold text-white shadow-md whitespace-nowrap"
-                style={{
-                  background: isUnlocked ? island.shadowColor : '#64748B',
-                  border: '2px solid #FFF',
-                }}
-              >
-                {island.name}
-              </span>
             </button>
           );
         })}
