@@ -52,6 +52,7 @@ export function App() {
 
   const profile = getActiveProfile(store);
   const language = store.settings.language;
+  const freePlayUnlocked = Boolean(store.settings.freePlayUnlocked);
 
   useEffect(() => {
     audio.setSettings(store.settings.audioSource, store.settings.sfxEnabled, language);
@@ -72,7 +73,7 @@ export function App() {
   const handleSelectIsland = (islandId: IslandId) => {
     const island = ISLANDS.find((i) => i.id === islandId);
     if (!island) return;
-    if (!isIslandUnlocked(islandId, profile.completedActivities)) {
+    if (!isIslandUnlocked(islandId, profile.completedActivities, freePlayUnlocked)) {
       audio.playSfx('wobble');
       return;
     }
@@ -82,7 +83,7 @@ export function App() {
   };
 
   const handleSelectActivity = (activityId: ActivityId) => {
-    if (!isActivityUnlocked(activityId, profile.completedActivities)) {
+    if (!isActivityUnlocked(activityId, profile.completedActivities, freePlayUnlocked)) {
       audio.playSfx('wobble');
       return;
     }
@@ -147,6 +148,7 @@ export function App() {
       <IslandMap
         profile={profile}
         language={language}
+        freePlayUnlocked={freePlayUnlocked}
         onSelectIsland={handleSelectIsland}
         onLockedTap={() => audio.playSfx('wobble')}
         onOpenShowcase={(tab) => {
@@ -172,6 +174,7 @@ export function App() {
         island={island}
         profile={profile}
         language={language}
+        freePlayUnlocked={freePlayUnlocked}
         onBack={() => {
           audio.stop();
           setScreen({ view: 'map' });

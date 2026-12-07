@@ -9,6 +9,7 @@ import { ParentGateButton } from './ParentGateButton';
 interface IslandMapProps {
   profile: ChildProfile;
   language: Language;
+  freePlayUnlocked?: boolean;
   onSelectIsland: (islandId: IslandId) => void;
   onLockedTap?: () => void;
   onOpenShowcase?: (tab: 'stars' | 'stickers') => void;
@@ -31,6 +32,7 @@ function countCompletedIslands(profile: ChildProfile): number {
 export function IslandMap({
   profile,
   language,
+  freePlayUnlocked = false,
   onSelectIsland,
   onLockedTap,
   onOpenShowcase,
@@ -60,7 +62,7 @@ export function IslandMap({
     ISLANDS.find((i) => !isIslandCompleted(i.id, profile.completedActivities)) ?? ISLANDS[0];
 
   const handleIslandTap = (islandId: IslandId) => {
-    if (isIslandUnlocked(islandId, profile.completedActivities)) {
+    if (isIslandUnlocked(islandId, profile.completedActivities, freePlayUnlocked)) {
       onSelectIsland(islandId);
       return;
     }
@@ -253,7 +255,11 @@ export function IslandMap({
         {ISLANDS.map((rawIsland) => {
           const island = localizeIsland(rawIsland, language);
           const isCompleted = isIslandCompleted(island.id, profile.completedActivities);
-          const isUnlocked = isIslandUnlocked(island.id, profile.completedActivities);
+          const isUnlocked = isIslandUnlocked(
+            island.id,
+            profile.completedActivities,
+            freePlayUnlocked
+          );
           const isNextActive = isUnlocked && !isCompleted;
           const isWobbling = wobbleIslandId === island.id;
 
@@ -377,8 +383,8 @@ export function IslandMap({
               type="button"
               onClick={() => handleIslandTap('phonics_bay')}
               aria-label="Go to Phonics Bay"
-              data-locked={isIslandUnlocked('phonics_bay', profile.completedActivities) ? 'false' : 'true'}
-              aria-disabled={!isIslandUnlocked('phonics_bay', profile.completedActivities)}
+              data-locked={isIslandUnlocked('phonics_bay', profile.completedActivities, freePlayUnlocked) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('phonics_bay', profile.completedActivities, freePlayUnlocked)}
               className="relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs hover:bg-amber-200/60 transition"
             >
               ABC
@@ -387,16 +393,16 @@ export function IslandMap({
               type="button"
               onClick={() => handleIslandTap('number_meadow')}
               aria-label="Go to Number Meadow"
-              data-locked={isIslandUnlocked('number_meadow', profile.completedActivities) ? 'false' : 'true'}
-              aria-disabled={!isIslandUnlocked('number_meadow', profile.completedActivities)}
+              data-locked={isIslandUnlocked('number_meadow', profile.completedActivities, freePlayUnlocked) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('number_meadow', profile.completedActivities, freePlayUnlocked)}
               className={`relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs transition ${
-                isIslandUnlocked('number_meadow', profile.completedActivities)
+                isIslandUnlocked('number_meadow', profile.completedActivities, freePlayUnlocked)
                   ? 'hover:bg-amber-200/60'
                   : 'opacity-45 cursor-not-allowed'
               }`}
             >
               123
-              {!isIslandUnlocked('number_meadow', profile.completedActivities) && (
+              {!isIslandUnlocked('number_meadow', profile.completedActivities, freePlayUnlocked) && (
                 <span className="absolute top-1.5 right-1.5 text-[#5A2606]">
                   <LockIcon className="w-3 h-3" />
                 </span>
@@ -406,16 +412,16 @@ export function IslandMap({
               type="button"
               onClick={() => handleIslandTap('wonder_woods')}
               aria-label="Go to Wonder Woods"
-              data-locked={isIslandUnlocked('wonder_woods', profile.completedActivities) ? 'false' : 'true'}
-              aria-disabled={!isIslandUnlocked('wonder_woods', profile.completedActivities)}
+              data-locked={isIslandUnlocked('wonder_woods', profile.completedActivities, freePlayUnlocked) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('wonder_woods', profile.completedActivities, freePlayUnlocked)}
               className={`relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] transition ${
-                isIslandUnlocked('wonder_woods', profile.completedActivities)
+                isIslandUnlocked('wonder_woods', profile.completedActivities, freePlayUnlocked)
                   ? 'hover:bg-amber-200/60'
                   : 'opacity-45 cursor-not-allowed'
               }`}
             >
               <HeartIcon className="w-5 h-5" />
-              {!isIslandUnlocked('wonder_woods', profile.completedActivities) && (
+              {!isIslandUnlocked('wonder_woods', profile.completedActivities, freePlayUnlocked) && (
                 <span className="absolute top-1.5 right-1.5 text-[#5A2606]">
                   <LockIcon className="w-3 h-3" />
                 </span>

@@ -73,6 +73,7 @@ export interface ChildProfile {
   stage: Stage;
   stickers: string[];
   completedActivities: ActivityId[];
+  completedByStage?: Partial<Record<Stage, ActivityId[]>>;
   progress: Record<string, AreaProgress>;
   dailyLog: DailyActivityLog[];
 }
@@ -81,6 +82,7 @@ export interface KinffunSettings {
   audioSource: AudioSourceMode;
   sfxEnabled: boolean;
   language: Language;
+  freePlayUnlocked?: boolean;
 }
 
 export interface KinffunStore {

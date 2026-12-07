@@ -126,4 +126,38 @@ describe('Kinffun App Shell Integration', () => {
     expect(screen.getByRole('dialog', { name: /sticker achievements/i })).toBeInTheDocument();
     expect(screen.getByTestId('sticker-item-sound_safari')).toHaveAttribute('data-unlocked', 'false');
   });
+
+  it('allows parents to toggle Free Play in Parent Drawer to unlock all islands and close via Escape or backdrop', () => {
+    vi.useFakeTimers();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /tap to play/i }));
+
+    // Initially Island 2 is locked
+    expect(screen.getByTestId('island-pin-number_meadow')).toHaveAttribute('data-locked', 'true');
+
+    // Open Parent Drawer via 3s hold
+    const parentBtn = screen.getByRole('button', { name: /parent/i });
+    fireEvent.pointerDown(parentBtn, { pointerId: 1 });
+    act(() => {
+      vi.advanceTimersByTime(3100);
+    });
+    fireEvent.pointerUp(window, { pointerId: 1 });
+    expect(screen.getByText(/parent progress/i)).toBeInTheDocument();
+
+    // Toggle Free Play ON and verify persistence
+    fireEvent.click(screen.getByTestId('free-play-toggle'));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    expect(saved.settings.freePlayUnlocked).toBe(true);
+
+    // Close drawer via Escape key
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByText(/parent progress/i)).not.toBeInTheDocument();
+
+    // Island 2 & Island 3 are now unlocked and navigable
+    expect(screen.getByTestId('island-pin-number_meadow')).toHaveAttribute('data-locked', 'false');
+    expect(screen.getByTestId('island-pin-wonder_woods')).toHaveAttribute('data-locked', 'false');
+    fireEvent.click(screen.getByTestId('island-pin-number_meadow'));
+    expect(screen.getByTestId('activity-card-pattern_bridge')).toHaveAttribute('data-locked', 'false');
+    vi.useRealTimers();
+  });
 });

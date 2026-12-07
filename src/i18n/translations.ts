@@ -51,6 +51,9 @@ export const UI_COPY: Record<
     audioSection: string;
     audioModes: { auto: string; voicestudio_only: string; tts_only: string };
     sfxToggle: string;
+    freePlaySection: string;
+    freePlayToggle: string;
+    freePlayDesc: string;
     resetBtn: string;
     confirmReset: string;
     cancel: string;
@@ -120,13 +123,16 @@ export const UI_COPY: Record<
     goldenStarsLabel: 'Golden Stars',
     cambridgeAreas: 'Cambridge Areas',
     sessionsSuffix: 'sessions',
-    audioSection: 'Voice Audio (VoiceStudio)',
+    audioSection: 'Guide Voice',
     audioModes: {
-      auto: 'Auto (VoiceStudio → TTS)',
-      voicestudio_only: 'VoiceStudio MP3 Only',
-      tts_only: 'Browser Voice TTS',
+      auto: 'Character Voice (Auto)',
+      voicestudio_only: 'Character Voice Only',
+      tts_only: 'Device Browser Voice',
     },
     sfxToggle: 'Gentle Sound Effects (Chimes)',
+    freePlaySection: 'Learning Path Control',
+    freePlayToggle: 'Unlock All Islands (Free Play)',
+    freePlayDesc: 'Let parents or teachers open any island & game without waiting for Step 1.',
     resetBtn: 'Reset Local Progress',
     confirmReset: 'Confirm Reset',
     cancel: 'Cancel',
@@ -197,13 +203,16 @@ export const UI_COPY: Record<
     goldenStarsLabel: 'Bintang Emas',
     cambridgeAreas: 'Perkembangan Cambridge',
     sessionsSuffix: 'kali main',
-    audioSection: 'Suara Pemandu (VoiceStudio)',
+    audioSection: 'Suara Pemandu',
     audioModes: {
-      auto: 'Otomatis (VoiceStudio → Suara HP)',
-      voicestudio_only: 'Pakai Suara VoiceStudio Saja',
-      tts_only: 'Pakai Suara Bawaan Browser',
+      auto: 'Suara Karakter (Otomatis)',
+      voicestudio_only: 'Hanya Suara Karakter',
+      tts_only: 'Suara Bawaan Browser',
     },
     sfxToggle: 'Suara Efek Ceria (Chimes)',
+    freePlaySection: 'Kontrol Urutan Belajar',
+    freePlayToggle: 'Mode Bebas (Buka Semua Pulau)',
+    freePlayDesc: 'Izinkan orang tua/guru membuka pulau & game mana saja tanpa menunggu Langkah 1.',
     resetBtn: 'Ulangi Progres dari Awal',
     confirmReset: 'Ya, Ulangi',
     cancel: 'Batal',

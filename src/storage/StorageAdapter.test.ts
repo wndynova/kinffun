@@ -64,7 +64,12 @@ describe('LocalStorageAdapter (kinffun.v1)', () => {
 
     const loaded = adapter.load();
     expect(loaded.activeProfileId).toBe('profile_default');
-    expect(loaded.settings).toEqual({ audioSource: 'auto', sfxEnabled: true, language: 'en' });
+    expect(loaded.settings).toEqual({
+      audioSource: 'auto',
+      sfxEnabled: true,
+      language: 'en',
+      freePlayUnlocked: false,
+    });
     expect(loaded.profiles[0].progress.literacy.sessionsCompleted).toBe(0);
     expect(loaded.profiles[0].progress.literacy.starsEarned).toBe(0);
     expect(loaded.profiles[0].dailyLog[0].sessions).toBe(0);
@@ -151,5 +156,60 @@ describe('LocalStorageAdapter (kinffun.v1)', () => {
       })
     );
     expect(adapter.load().profiles[0].avatarId).toBe('explorer_avatar');
+  });
+
+  it('isolates completedActivities per Cambridge stage (EY1/EY2/EY3) and migrates legacy profiles', () => {
+    let store = createDefaultStore();
+    store = recordSessionCompletion(store, 'literacy', 'sound_safari', 'sticker_phonics_safari', 5);
+    store = recordSessionCompletion(store, 'literacy', 'letter_basket', 'sticker_letter_basket', 5);
+    expect(store.profiles[0].completedActivities).toEqual(['sound_safari', 'letter_basket']);
+
+    // Switching EY1 -> EY2 starts EY2 fresh with 0 completed activities
+    store = setStage(store, 'EY2');
+    expect(store.profiles[0].stage).toBe('EY2');
+    expect(store.profiles[0].completedActivities).toEqual([]);
+
+    // Completing EY2 activity stays isolated from EY1
+    store = recordSessionCompletion(store, 'literacy', 'sound_safari', 'sticker_phonics_safari', 5);
+    expect(store.profiles[0].completedActivities).toEqual(['sound_safari']);
+
+    // Switching back EY2 -> EY1 restores EY1's full completion list
+    store = setStage(store, 'EY1');
+    expect(store.profiles[0].completedActivities).toEqual(['sound_safari', 'letter_basket']);
+    adapter.save(store);
+    expect(adapter.load().profiles[0].completedByStage).toEqual({
+      EY1: ['sound_safari', 'letter_basket'],
+      EY2: ['sound_safari'],
+      EY3: [],
+    });
+
+    // Legacy profile without completedByStage migrates completions to its active stage only
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        activeProfileId: 'profile_default',
+        profiles: [
+          {
+            id: 'profile_default',
+            name: 'Legacy Kid',
+            stage: 'EY2',
+            stickers: ['sticker_phonics_safari'],
+            completedActivities: ['sound_safari', 'invalid_id'],
+            progress: {},
+            dailyLog: [],
+          },
+        ],
+        settings: { audioSource: 'auto', sfxEnabled: true, language: 'id', freePlayUnlocked: true },
+      })
+    );
+    const migrated = adapter.load();
+    expect(migrated.profiles[0].completedActivities).toEqual(['sound_safari']);
+    expect(migrated.profiles[0].completedByStage).toEqual({
+      EY1: [],
+      EY2: ['sound_safari'],
+      EY3: [],
+    });
+    expect(migrated.settings.freePlayUnlocked).toBe(true);
   });
 });

@@ -9,6 +9,7 @@ interface IslandPickerProps {
   island: IslandMeta;
   profile: ChildProfile;
   language: Language;
+  freePlayUnlocked?: boolean;
   onBack: () => void;
   onReplayIntro: () => void;
   onSelectActivity: (activityId: ActivityId) => void;
@@ -191,6 +192,7 @@ export function IslandPicker({
   island: rawIsland,
   profile,
   language,
+  freePlayUnlocked = false,
   onBack,
   onReplayIntro,
   onSelectActivity,
@@ -360,7 +362,11 @@ export function IslandPicker({
             const act = localizeActivity(ACTIVITIES[activityId], language);
             const cardTheme = ACTIVITY_CARD_THEMES[activityId];
             const isDone = profile.completedActivities.includes(activityId);
-            const unlocked = isActivityUnlocked(activityId, profile.completedActivities);
+            const unlocked = isActivityUnlocked(
+              activityId,
+              profile.completedActivities,
+              freePlayUnlocked
+            );
             const isWobbling = wobbleId === activityId;
             const stepNumber = idx + 1;
 

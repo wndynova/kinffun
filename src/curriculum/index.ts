@@ -17,10 +17,12 @@ export function isIslandCompleted(
 
 export function isIslandUnlocked(
   islandId: IslandId,
-  completedActivities: ActivityId[]
+  completedActivities: ActivityId[],
+  freePlayUnlocked = false
 ): boolean {
   const idx = ISLANDS.findIndex((i) => i.id === islandId);
-  if (idx <= 0) return idx === 0;
+  if (idx < 0) return false;
+  if (freePlayUnlocked || idx === 0) return true;
   return ISLANDS.slice(0, idx).every((prev) =>
     prev.activities.every((a) => completedActivities.includes(a))
   );
@@ -28,11 +30,13 @@ export function isIslandUnlocked(
 
 export function isActivityUnlocked(
   activityId: ActivityId,
-  completedActivities: ActivityId[]
+  completedActivities: ActivityId[],
+  freePlayUnlocked = false
 ): boolean {
   const meta = ACTIVITIES[activityId];
   if (!meta) return false;
-  if (!isIslandUnlocked(meta.islandId, completedActivities)) return false;
+  if (freePlayUnlocked) return true;
+  if (!isIslandUnlocked(meta.islandId, completedActivities, false)) return false;
   const island = ISLANDS.find((i) => i.id === meta.islandId);
   if (!island) return false;
   const idx = island.activities.indexOf(activityId);

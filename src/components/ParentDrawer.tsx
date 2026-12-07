@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { AudioSourceMode, ChildProfile, KinffunSettings, Language, Stage } from '../types/kinffun';
 import { ISLANDS } from '../curriculum';
 import { UI_COPY, localizeIsland } from '../i18n/translations';
@@ -31,6 +31,14 @@ export function ParentDrawer({
   const [confirmReset, setConfirmReset] = useState(false);
   const copy = UI_COPY[settings.language];
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const totalSessions = Object.values(profile.progress).reduce(
     (sum, p) => sum + p.sessionsCompleted,
     0
@@ -53,8 +61,13 @@ export function ParentDrawer({
       role="dialog"
       aria-modal="true"
       aria-label={copy.parentTitle}
+      data-testid="parent-drawer-backdrop"
+      onClick={onClose}
     >
-      <div className="w-full max-w-md h-full sky-bg overflow-y-auto p-5 flex flex-col gap-4 shadow-2xl">
+      <div
+        className="w-full max-w-md h-full sky-bg overflow-y-auto p-5 flex flex-col gap-4 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Symmetrical Golden Header */}
         <div className="flex items-center justify-between">
           <button
@@ -129,6 +142,30 @@ export function ParentDrawer({
               );
             })}
           </div>
+        </section>
+
+        {/* Free Play / Unlock All Islands Control */}
+        <section className="gold-card rounded-[24px] p-4 space-y-2">
+          <div className="text-xs font-extrabold uppercase tracking-wide text-[#8D430C]">
+            {copy.freePlaySection}
+          </div>
+          <label className="flex items-start justify-between gap-3 p-3 rounded-xl bg-white border border-[#E8D0A0] cursor-pointer">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-extrabold text-slate-800">
+                {copy.freePlayToggle}
+              </div>
+              <div className="text-[11px] font-semibold text-slate-500 leading-snug">
+                {copy.freePlayDesc}
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              data-testid="free-play-toggle"
+              checked={Boolean(settings.freePlayUnlocked)}
+              onChange={(e) => onUpdateSettings({ freePlayUnlocked: e.target.checked })}
+              className="mt-0.5 w-5 h-5 shrink-0 accent-[#9E3E05]"
+            />
+          </label>
         </section>
 
         {/* Weekly Analytics Bar Chart Card */}

@@ -35,6 +35,40 @@ export interface StorageAdapter {
   reset(): KinffunStore;
 }
 
+const VALID_ACTIVITY_IDS: ActivityId[] = [
+  'sound_safari',
+  'letter_basket',
+  'count_feed',
+  'pattern_bridge',
+  'feelings_mirror',
+  'habitat_sort',
+];
+
+function isValidActivityId(v: unknown): v is ActivityId {
+  return typeof v === 'string' && (VALID_ACTIVITY_IDS as string[]).includes(v);
+}
+
+function sanitizeActivityList(raw: unknown): ActivityId[] {
+  if (!Array.isArray(raw)) return [];
+  const unique: ActivityId[] = [];
+  for (const item of raw) {
+    if (isValidActivityId(item) && !unique.includes(item)) {
+      unique.push(item);
+    }
+  }
+  return unique;
+}
+
+export function getCompletedForStage(
+  profile: ChildProfile,
+  stage: Stage = profile.stage
+): ActivityId[] {
+  if (profile.completedByStage) {
+    return profile.completedByStage[stage] ?? [];
+  }
+  return stage === profile.stage ? profile.completedActivities : [];
+}
+
 export function createDefaultStore(): KinffunStore {
   const defaultProfile: ChildProfile = {
     id: 'profile_default',
@@ -43,6 +77,7 @@ export function createDefaultStore(): KinffunStore {
     stage: 'EY1',
     stickers: [],
     completedActivities: [],
+    completedByStage: { EY1: [], EY2: [], EY3: [] },
     progress: {},
     dailyLog: [],
   };
@@ -55,6 +90,7 @@ export function createDefaultStore(): KinffunStore {
       audioSource: 'auto',
       sfxEnabled: true,
       language: 'en',
+      freePlayUnlocked: false,
     },
   };
 }
@@ -132,14 +168,33 @@ export class LocalStorageAdapter implements StorageAdapter {
               }))
           : [];
 
+        const legacyCompleted = sanitizeActivityList(p.completedActivities);
+        const rawByStage =
+          p.completedByStage &&
+          typeof p.completedByStage === 'object' &&
+          !Array.isArray(p.completedByStage)
+            ? (p.completedByStage as Partial<Record<Stage, unknown>>)
+            : null;
+
+        const completedByStage: Record<Stage, ActivityId[]> = rawByStage
+          ? {
+              EY1: sanitizeActivityList(rawByStage.EY1),
+              EY2: sanitizeActivityList(rawByStage.EY2),
+              EY3: sanitizeActivityList(rawByStage.EY3),
+            }
+          : {
+              EY1: p.stage === 'EY1' ? legacyCompleted : [],
+              EY2: p.stage === 'EY2' ? legacyCompleted : [],
+              EY3: p.stage === 'EY3' ? legacyCompleted : [],
+            };
+
         return {
           ...p,
           name: sanitizeChildName(p.name),
           avatarId: isValidAvatarId(p.avatarId) ? p.avatarId : 'explorer_avatar',
           stickers: p.stickers.filter((s): s is string => typeof s === 'string'),
-          completedActivities: Array.isArray(p.completedActivities)
-            ? p.completedActivities.filter((a): a is ActivityId => typeof a === 'string')
-            : [],
+          completedActivities: completedByStage[p.stage],
+          completedByStage,
           progress: sanitizedProgress,
           dailyLog: sanitizedDailyLog,
         };
@@ -157,6 +212,10 @@ export class LocalStorageAdapter implements StorageAdapter {
             : 'auto',
           sfxEnabled: typeof rawSettings.sfxEnabled === 'boolean' ? rawSettings.sfxEnabled : true,
           language: isValidLanguage(rawSettings.language) ? rawSettings.language : 'en',
+          freePlayUnlocked:
+            typeof rawSettings.freePlayUnlocked === 'boolean'
+              ? rawSettings.freePlayUnlocked
+              : false,
         },
       };
     } catch {
@@ -191,9 +250,20 @@ export function getActiveProfile(store: KinffunStore): ChildProfile {
 export function setStage(store: KinffunStore, stage: Stage): KinffunStore {
   return {
     ...store,
-    profiles: store.profiles.map((p) =>
-      p.id === store.activeProfileId ? { ...p, stage } : p
-    ),
+    profiles: store.profiles.map((p) => {
+      if (p.id !== store.activeProfileId) return p;
+      const baseByStage: Record<Stage, ActivityId[]> = {
+        EY1: getCompletedForStage(p, 'EY1'),
+        EY2: getCompletedForStage(p, 'EY2'),
+        EY3: getCompletedForStage(p, 'EY3'),
+      };
+      return {
+        ...p,
+        stage,
+        completedActivities: baseByStage[stage],
+        completedByStage: baseByStage,
+      };
+    }),
   };
 }
 
@@ -255,9 +325,19 @@ export function recordSessionCompletion(
         ? profile.stickers
         : [...profile.stickers, stickerId];
 
-      const nextCompleted = profile.completedActivities.includes(activityId)
-        ? profile.completedActivities
-        : [...profile.completedActivities, activityId];
+      const baseByStage: Record<Stage, ActivityId[]> = {
+        EY1: getCompletedForStage(profile, 'EY1'),
+        EY2: getCompletedForStage(profile, 'EY2'),
+        EY3: getCompletedForStage(profile, 'EY3'),
+      };
+      const currentStageCompleted = baseByStage[profile.stage];
+      const nextStageCompleted = currentStageCompleted.includes(activityId)
+        ? currentStageCompleted
+        : [...currentStageCompleted, activityId];
+      const nextByStage: Record<Stage, ActivityId[]> = {
+        ...baseByStage,
+        [profile.stage]: nextStageCompleted,
+      };
 
       const existingDay = profile.dailyLog.find((d) => d.date === dateIso);
       const nextDailyLog = existingDay
@@ -271,7 +351,8 @@ export function recordSessionCompletion(
       return {
         ...profile,
         stickers: nextStickers,
-        completedActivities: nextCompleted,
+        completedActivities: nextStageCompleted,
+        completedByStage: nextByStage,
         progress: {
           ...profile.progress,
           [area]: nextArea,
