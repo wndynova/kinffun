@@ -1,0 +1,476 @@
+[
+  {
+    "key": "hint.add_more",
+    "outputFile": "public/audio/en/hint.add_more.mp3",
+    "text": "Almost! Add a few more, then press Check!",
+    "tone": "Playful gentle guidance"
+  },
+  {
+    "key": "hint.look_glow",
+    "outputFile": "public/audio/en/hint.look_glow.mp3",
+    "text": "Look at the glowing picture! You can do it!",
+    "tone": "Gentle encouraging reassurance"
+  },
+  {
+    "key": "hint.too_many",
+    "outputFile": "public/audio/en/hint.too_many.mp3",
+    "text": "Oops, too many! Tap one inside the bowl to take it out.",
+    "tone": "Playful gentle guidance"
+  },
+  {
+    "key": "hint.try_again",
+    "outputFile": "public/audio/en/hint.try_again.mp3",
+    "text": "Almost! Listen closely and try again.",
+    "tone": "Gentle encouraging reassurance"
+  },
+  {
+    "key": "hub.welcome",
+    "outputFile": "public/audio/en/hub.welcome.mp3",
+    "text": "Hello, Little Explorer! Tap a glowing island on the map to play!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "island.number_meadow",
+    "outputFile": "public/audio/en/island.number_meadow.mp3",
+    "text": "Welcome to Number Meadow! Let us count and build patterns!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "island.phonics_bay",
+    "outputFile": "public/audio/en/island.phonics_bay.mp3",
+    "text": "Welcome to Phonics Bay! Let us listen to fun letter sounds!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "island.wonder_woods",
+    "outputFile": "public/audio/en/island.wonder_woods.mp3",
+    "text": "Welcome to Wonder Woods! Let us explore feelings and nature!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.2_3",
+    "outputFile": "public/audio/en/math.add.2_3.mp3",
+    "text": "There are 2 apples in the bowl. Add 3 more apples so there are 5 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.3_3",
+    "outputFile": "public/audio/en/math.add.3_3.mp3",
+    "text": "There are 3 carrots in the bowl. Add 3 more carrots so there are 6 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.4_3",
+    "outputFile": "public/audio/en/math.add.4_3.mp3",
+    "text": "There are 4 apples in the bowl. Add 3 more apples so there are 7 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.4_5",
+    "outputFile": "public/audio/en/math.add.4_5.mp3",
+    "text": "There are 4 stars in the bowl. Add 5 more stars so there are 9 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.5_3",
+    "outputFile": "public/audio/en/math.add.5_3.mp3",
+    "text": "There are 5 carrots in the bowl. Add 3 more carrots so there are 8 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.add.6_4",
+    "outputFile": "public/audio/en/math.add.6_4.mp3",
+    "text": "There are 6 apples in the bowl. Add 4 more apples so there are 10 altogether, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.1",
+    "outputFile": "public/audio/en/math.count.1.mp3",
+    "text": "Give the bunny 1 carrot, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.10",
+    "outputFile": "public/audio/en/math.count.10.mp3",
+    "text": "Give the bunny 10 stars, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.2",
+    "outputFile": "public/audio/en/math.count.2.mp3",
+    "text": "Give the bunny 2 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.3",
+    "outputFile": "public/audio/en/math.count.3.mp3",
+    "text": "Give the bunny 3 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.3_apples",
+    "outputFile": "public/audio/en/math.count.3_apples.mp3",
+    "text": "Give the bunny 3 crunchy apples, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.4",
+    "outputFile": "public/audio/en/math.count.4.mp3",
+    "text": "Give the bunny 4 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.5",
+    "outputFile": "public/audio/en/math.count.5.mp3",
+    "text": "Give the bunny 5 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.6",
+    "outputFile": "public/audio/en/math.count.6.mp3",
+    "text": "Give the bunny 6 apples, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.7",
+    "outputFile": "public/audio/en/math.count.7.mp3",
+    "text": "Give the bunny 7 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.8",
+    "outputFile": "public/audio/en/math.count.8.mp3",
+    "text": "Give the bunny 8 apples, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.count.9",
+    "outputFile": "public/audio/en/math.count.9.mp3",
+    "text": "Give the bunny 9 carrots, then press Check!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.pattern.complete",
+    "outputFile": "public/audio/en/math.pattern.complete.mp3",
+    "text": "Look at the bridge pattern! What comes next to fix the bridge?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.pattern.number",
+    "outputFile": "public/audio/en/math.pattern.number.mp3",
+    "text": "Look at the number pattern! Which number comes next on the bridge?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.1",
+    "outputFile": "public/audio/en/numbers.1.mp3",
+    "text": "One!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.10",
+    "outputFile": "public/audio/en/numbers.10.mp3",
+    "text": "Ten!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.11",
+    "outputFile": "public/audio/en/numbers.11.mp3",
+    "text": "Eleven!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.12",
+    "outputFile": "public/audio/en/numbers.12.mp3",
+    "text": "Twelve!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.2",
+    "outputFile": "public/audio/en/numbers.2.mp3",
+    "text": "Two!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.3",
+    "outputFile": "public/audio/en/numbers.3.mp3",
+    "text": "Three!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.4",
+    "outputFile": "public/audio/en/numbers.4.mp3",
+    "text": "Four!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.5",
+    "outputFile": "public/audio/en/numbers.5.mp3",
+    "text": "Five!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.6",
+    "outputFile": "public/audio/en/numbers.6.mp3",
+    "text": "Six!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.7",
+    "outputFile": "public/audio/en/numbers.7.mp3",
+    "text": "Seven!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.8",
+    "outputFile": "public/audio/en/numbers.8.mp3",
+    "text": "Eight!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "numbers.9",
+    "outputFile": "public/audio/en/numbers.9.mp3",
+    "text": "Nine!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.a.prompt",
+    "outputFile": "public/audio/en/phonics.a.prompt.mp3",
+    "text": "Listen carefully: ah, ah! Tap the picture that starts with ah!",
+    "tone": "Clear synthetic phonics /æ/ sound"
+  },
+  {
+    "key": "phonics.b.prompt",
+    "outputFile": "public/audio/en/phonics.b.prompt.mp3",
+    "text": "Listen carefully: buh, buh! Tap the picture that starts with buh!",
+    "tone": "Clear synthetic phonics /b/ sound"
+  },
+  {
+    "key": "phonics.basket.a",
+    "outputFile": "public/audio/en/phonics.basket.a.mp3",
+    "text": "Put every picture that starts with the sound ah into the A basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.b",
+    "outputFile": "public/audio/en/phonics.basket.b.mp3",
+    "text": "Put every picture that starts with the sound buh into the B basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.c",
+    "outputFile": "public/audio/en/phonics.basket.c.mp3",
+    "text": "Put every picture that starts with the sound kuh into the C basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.d",
+    "outputFile": "public/audio/en/phonics.basket.d.mp3",
+    "text": "Put every picture that starts with the sound duh into the D basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.m",
+    "outputFile": "public/audio/en/phonics.basket.m.mp3",
+    "text": "Put every picture that starts with the sound mmm into the M basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.s",
+    "outputFile": "public/audio/en/phonics.basket.s.mp3",
+    "text": "Put every picture that starts with the sound sss into the S basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.two_ab",
+    "outputFile": "public/audio/en/phonics.basket.two_ab.mp3",
+    "text": "Sort the pictures into the A basket or the B basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.two_cs",
+    "outputFile": "public/audio/en/phonics.basket.two_cs.mp3",
+    "text": "Sort the pictures into the C basket or the S basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.basket.two_df",
+    "outputFile": "public/audio/en/phonics.basket.two_df.mp3",
+    "text": "Sort the pictures into the D basket or the F basket!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.c.prompt",
+    "outputFile": "public/audio/en/phonics.c.prompt.mp3",
+    "text": "Listen carefully: kuh, kuh! Tap the picture that starts with kuh!",
+    "tone": "Clear synthetic phonics /k/ sound"
+  },
+  {
+    "key": "phonics.cvc.cat",
+    "outputFile": "public/audio/en/phonics.cvc.cat.mp3",
+    "text": "Blend the sounds: kuh... ah... tuh... cat! Tap the cat!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.cvc.dog",
+    "outputFile": "public/audio/en/phonics.cvc.dog.mp3",
+    "text": "Blend the sounds: duh... oh... guh... dog! Tap the dog!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.cvc.fish",
+    "outputFile": "public/audio/en/phonics.cvc.fish.mp3",
+    "text": "Blend the sounds: fff... ih... shh... fish! Tap the fish!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.cvc.moon",
+    "outputFile": "public/audio/en/phonics.cvc.moon.mp3",
+    "text": "Blend the sounds: mmm... ooo... nnn... moon! Tap the moon!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.cvc.star",
+    "outputFile": "public/audio/en/phonics.cvc.star.mp3",
+    "text": "Blend the sounds: sss... tuh... ar... star! Tap the star!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.cvc.sun",
+    "outputFile": "public/audio/en/phonics.cvc.sun.mp3",
+    "text": "Blend the sounds: sss... uh... nnn... sun! Tap the sun!",
+    "tone": "Slow rhythmic CVC phonics blending"
+  },
+  {
+    "key": "phonics.d.prompt",
+    "outputFile": "public/audio/en/phonics.d.prompt.mp3",
+    "text": "Listen carefully: duh, duh! Tap the picture that starts with duh!",
+    "tone": "Clear synthetic phonics /d/ sound"
+  },
+  {
+    "key": "phonics.f.prompt",
+    "outputFile": "public/audio/en/phonics.f.prompt.mp3",
+    "text": "Listen carefully: fff, fff! Tap the picture that starts with fff!",
+    "tone": "Clear synthetic phonics /f/ sound"
+  },
+  {
+    "key": "phonics.m.prompt",
+    "outputFile": "public/audio/en/phonics.m.prompt.mp3",
+    "text": "Listen carefully: mmm, mmm! Tap the picture that starts with mmm!",
+    "tone": "Clear synthetic phonics /m/ sound"
+  },
+  {
+    "key": "phonics.s.prompt",
+    "outputFile": "public/audio/en/phonics.s.prompt.mp3",
+    "text": "Listen carefully: sss, sss! Tap the picture that starts with sss!",
+    "tone": "Clear synthetic phonics /s/ sound"
+  },
+  {
+    "key": "praise.amazing",
+    "outputFile": "public/audio/en/praise.amazing.mp3",
+    "text": "Amazing job! What a clever explorer!",
+    "tone": "Bright joyful praise"
+  },
+  {
+    "key": "praise.celebrate",
+    "outputFile": "public/audio/en/praise.celebrate.mp3",
+    "text": "Hooray! You earned a brand new golden sticker!",
+    "tone": "Celebratory warm cheer"
+  },
+  {
+    "key": "praise.great_job",
+    "outputFile": "public/audio/en/praise.great_job.mp3",
+    "text": "Well done! You found it!",
+    "tone": "Bright joyful praise"
+  },
+  {
+    "key": "world.empathy.angry_breath",
+    "outputFile": "public/audio/en/world.empathy.angry_breath.mp3",
+    "text": "Sam feels angry because his blocks fell down. What helps Sam calm down?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.empathy.calm_story",
+    "outputFile": "public/audio/en/world.empathy.calm_story.mp3",
+    "text": "Noah feels worried before bedtime. What can help Noah feel calm?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.empathy.happy_cheer",
+    "outputFile": "public/audio/en/world.empathy.happy_cheer.mp3",
+    "text": "Your friend just built a great bridge and feels proud! What can you do?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.empathy.lonely_play",
+    "outputFile": "public/audio/en/world.empathy.lonely_play.mp3",
+    "text": "Mia sits alone and looks sad. What is a kind thing to do?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.empathy.sad_friend",
+    "outputFile": "public/audio/en/world.empathy.sad_friend.mp3",
+    "text": "Maya dropped her ice cream and feels sad. What can we do to help Maya feel better?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.empathy.share_ball",
+    "outputFile": "public/audio/en/world.empathy.share_ball.mp3",
+    "text": "Leo has two balls and his friend has none. What is a kind way to play?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.angry_tower",
+    "outputFile": "public/audio/en/world.feel.angry_tower.mp3",
+    "text": "Someone knocked down Sam tall block tower. How does Sam feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.calm_bedtime",
+    "outputFile": "public/audio/en/world.feel.calm_bedtime.mp3",
+    "text": "Aria takes a slow deep breath under the starry sky. How does Aria feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.happy_gift",
+    "outputFile": "public/audio/en/world.feel.happy_gift.mp3",
+    "text": "Leo got a shiny new play ball for his birthday! How does Leo feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.happy_puppy",
+    "outputFile": "public/audio/en/world.feel.happy_puppy.mp3",
+    "text": "Mia is hugging her friendly little puppy! How does Mia feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.sad_icecream",
+    "outputFile": "public/audio/en/world.feel.sad_icecream.mp3",
+    "text": "Maya dropped her ice cream on the ground. How does Maya feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.feel.sad_rain",
+    "outputFile": "public/audio/en/world.feel.sad_rain.mp3",
+    "text": "Noah wanted to play outside, but it started raining. How does Noah feel?",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.habitat.day_night",
+    "outputFile": "public/audio/en/world.habitat.day_night.mp3",
+    "text": "Sort what we see in the Daytime or at Nighttime!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.habitat.land_water",
+    "outputFile": "public/audio/en/world.habitat.land_water.mp3",
+    "text": "Sort each animal into Land or Water!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "world.habitat.living_nonliving",
+    "outputFile": "public/audio/en/world.habitat.living_nonliving.mp3",
+    "text": "Sort which ones are Living Things and which ones are Toys or Objects!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  }
+]

@@ -1,0 +1,476 @@
+[
+  {
+    "key": "hint.add_more",
+    "outputFile": "public/audio/id/hint.add_more.mp3",
+    "text": "Kelincinya masih lapar nih! Tambah sedikit lagi, lalu tekan Cek Yuk!",
+    "tone": "Arahan lembut dan ramah"
+  },
+  {
+    "key": "hint.look_glow",
+    "outputFile": "public/audio/id/hint.look_glow.mp3",
+    "text": "Coba lihat gambar yang bersinar ya! Kamu pasti bisa!",
+    "tone": "Dorongan lembut penuh semangat"
+  },
+  {
+    "key": "hint.too_many",
+    "outputFile": "public/audio/id/hint.too_many.mp3",
+    "text": "Wah, kelincinya kekenyangan! Ketuk satu di mangkuk buat diambil lagi ya.",
+    "tone": "Arahan lembut dan ramah"
+  },
+  {
+    "key": "hint.try_again",
+    "outputFile": "public/audio/id/hint.try_again.mp3",
+    "text": "Yuk coba sekali lagi, dengar baik-baik ya!",
+    "tone": "Dorongan lembut penuh semangat"
+  },
+  {
+    "key": "hub.welcome",
+    "outputFile": "public/audio/id/hub.welcome.mp3",
+    "text": "Hai, Penjelajah Kecil! Yuk pilih pulau yang bersinar di peta buat mulai main!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "island.number_meadow",
+    "outputFile": "public/audio/id/island.number_meadow.mp3",
+    "text": "Selamat datang di Taman Angka! Yuk berhitung dan kasih makan kelinci!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "island.phonics_bay",
+    "outputFile": "public/audio/id/island.phonics_bay.mp3",
+    "text": "Selamat datang di Pulau Huruf! Yuk main tebak bunyi huruf yang seru!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "island.wonder_woods",
+    "outputFile": "public/audio/id/island.wonder_woods.mp3",
+    "text": "Selamat datang di Hutan Cerita! Yuk kenal macam-macam perasaan dan alam!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.2_3",
+    "outputFile": "public/audio/id/math.add.2_3.mp3",
+    "text": "Sudah ada 2 apel di mangkuk. Tambahkan 3 apel lagi supaya menjadi 5, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.3_3",
+    "outputFile": "public/audio/id/math.add.3_3.mp3",
+    "text": "Sudah ada 3 wortel di mangkuk. Tambahkan 3 wortel lagi supaya menjadi 6, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.4_3",
+    "outputFile": "public/audio/id/math.add.4_3.mp3",
+    "text": "Sudah ada 4 apel di mangkuk. Tambahkan 3 apel lagi supaya menjadi 7, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.4_5",
+    "outputFile": "public/audio/id/math.add.4_5.mp3",
+    "text": "Sudah ada 4 bintang di mangkuk. Tambahkan 5 bintang lagi supaya menjadi 9, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.5_3",
+    "outputFile": "public/audio/id/math.add.5_3.mp3",
+    "text": "Sudah ada 5 wortel di mangkuk. Tambahkan 3 wortel lagi supaya menjadi 8, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.add.6_4",
+    "outputFile": "public/audio/id/math.add.6_4.mp3",
+    "text": "Sudah ada 6 apel di mangkuk. Tambahkan 4 apel lagi supaya menjadi 10, lalu tekan Cek!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.1",
+    "outputFile": "public/audio/id/math.count.1.mp3",
+    "text": "Kasih kelinci 1 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.10",
+    "outputFile": "public/audio/id/math.count.10.mp3",
+    "text": "Kasih kelinci 10 bintang yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.2",
+    "outputFile": "public/audio/id/math.count.2.mp3",
+    "text": "Kasih kelinci 2 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.3",
+    "outputFile": "public/audio/id/math.count.3.mp3",
+    "text": "Kasih kelinci 3 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.3_apples",
+    "outputFile": "public/audio/id/math.count.3_apples.mp3",
+    "text": "Kasih kelinci 3 apel renyah yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.4",
+    "outputFile": "public/audio/id/math.count.4.mp3",
+    "text": "Kasih kelinci 4 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.5",
+    "outputFile": "public/audio/id/math.count.5.mp3",
+    "text": "Kasih kelinci 5 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.6",
+    "outputFile": "public/audio/id/math.count.6.mp3",
+    "text": "Kasih kelinci 6 apel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.7",
+    "outputFile": "public/audio/id/math.count.7.mp3",
+    "text": "Kasih kelinci 7 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.8",
+    "outputFile": "public/audio/id/math.count.8.mp3",
+    "text": "Kasih kelinci 8 apel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.count.9",
+    "outputFile": "public/audio/id/math.count.9.mp3",
+    "text": "Kasih kelinci 9 wortel yuk, lalu tekan Cek Yuk!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.pattern.complete",
+    "outputFile": "public/audio/id/math.pattern.complete.mp3",
+    "text": "Lihat pola jembatan ini! Gambar apa selanjutnya untuk memperbaiki jembatan?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.pattern.number",
+    "outputFile": "public/audio/id/math.pattern.number.mp3",
+    "text": "Lihat pola angkanya! Angka berapa yang selanjutnya di jembatan?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.1",
+    "outputFile": "public/audio/id/numbers.1.mp3",
+    "text": "Satu!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.10",
+    "outputFile": "public/audio/id/numbers.10.mp3",
+    "text": "Sepuluh!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.11",
+    "outputFile": "public/audio/id/numbers.11.mp3",
+    "text": "Sebelas!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.12",
+    "outputFile": "public/audio/id/numbers.12.mp3",
+    "text": "Dua belas!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.2",
+    "outputFile": "public/audio/id/numbers.2.mp3",
+    "text": "Dua!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.3",
+    "outputFile": "public/audio/id/numbers.3.mp3",
+    "text": "Tiga!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.4",
+    "outputFile": "public/audio/id/numbers.4.mp3",
+    "text": "Empat!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.5",
+    "outputFile": "public/audio/id/numbers.5.mp3",
+    "text": "Lima!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.6",
+    "outputFile": "public/audio/id/numbers.6.mp3",
+    "text": "Enam!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.7",
+    "outputFile": "public/audio/id/numbers.7.mp3",
+    "text": "Tujuh!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.8",
+    "outputFile": "public/audio/id/numbers.8.mp3",
+    "text": "Delapan!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "numbers.9",
+    "outputFile": "public/audio/id/numbers.9.mp3",
+    "text": "Sembilan!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.a.prompt",
+    "outputFile": "public/audio/id/phonics.a.prompt.mp3",
+    "text": "Dengarkan baik-baik: a, a! Ketuk gambar yang bunyi awalnya seperti Apple!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.b.prompt",
+    "outputFile": "public/audio/id/phonics.b.prompt.mp3",
+    "text": "Dengarkan baik-baik: b, b! Ketuk gambar yang bunyi awalnya seperti Ball!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.a",
+    "outputFile": "public/audio/id/phonics.basket.a.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi A seperti Apple ke keranjang A!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.b",
+    "outputFile": "public/audio/id/phonics.basket.b.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi B seperti Ball ke keranjang B!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.c",
+    "outputFile": "public/audio/id/phonics.basket.c.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi C seperti Cat ke keranjang C!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.d",
+    "outputFile": "public/audio/id/phonics.basket.d.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi D seperti Dog ke keranjang D!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.m",
+    "outputFile": "public/audio/id/phonics.basket.m.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi M seperti Moon ke keranjang M!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.s",
+    "outputFile": "public/audio/id/phonics.basket.s.mp3",
+    "text": "Masukkan gambar yang berawalan bunyi S seperti Sun ke keranjang S!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.two_ab",
+    "outputFile": "public/audio/id/phonics.basket.two_ab.mp3",
+    "text": "Kelompokkan gambar ke keranjang A atau keranjang B!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.two_cs",
+    "outputFile": "public/audio/id/phonics.basket.two_cs.mp3",
+    "text": "Kelompokkan gambar ke keranjang C atau keranjang S!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.basket.two_df",
+    "outputFile": "public/audio/id/phonics.basket.two_df.mp3",
+    "text": "Kelompokkan gambar ke keranjang D atau keranjang F!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.c.prompt",
+    "outputFile": "public/audio/id/phonics.c.prompt.mp3",
+    "text": "Dengarkan baik-baik: k, k! Ketuk gambar yang bunyi awalnya seperti Cat!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.cat",
+    "outputFile": "public/audio/id/phonics.cvc.cat.mp3",
+    "text": "Gabungkan bunyinya: c... a... t... cat! Ketuk gambar kucing!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.dog",
+    "outputFile": "public/audio/id/phonics.cvc.dog.mp3",
+    "text": "Gabungkan bunyinya: d... o... g... dog! Ketuk gambar anjing!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.fish",
+    "outputFile": "public/audio/id/phonics.cvc.fish.mp3",
+    "text": "Gabungkan bunyinya: f... i... sh... fish! Ketuk gambar ikan!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.moon",
+    "outputFile": "public/audio/id/phonics.cvc.moon.mp3",
+    "text": "Gabungkan bunyinya: m... oo... n... moon! Ketuk gambar bulan!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.star",
+    "outputFile": "public/audio/id/phonics.cvc.star.mp3",
+    "text": "Gabungkan bunyinya: s... t... ar... star! Ketuk gambar bintang!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.cvc.sun",
+    "outputFile": "public/audio/id/phonics.cvc.sun.mp3",
+    "text": "Gabungkan bunyinya: s... u... n... sun! Ketuk gambar matahari!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.d.prompt",
+    "outputFile": "public/audio/id/phonics.d.prompt.mp3",
+    "text": "Dengarkan baik-baik: d, d! Ketuk gambar yang bunyi awalnya seperti Dog!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.f.prompt",
+    "outputFile": "public/audio/id/phonics.f.prompt.mp3",
+    "text": "Dengarkan baik-baik: fff, fff! Ketuk gambar yang bunyi awalnya seperti Fish!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.m.prompt",
+    "outputFile": "public/audio/id/phonics.m.prompt.mp3",
+    "text": "Dengarkan baik-baik: mmm, mmm! Ketuk gambar yang bunyi awalnya seperti Moon!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.s.prompt",
+    "outputFile": "public/audio/id/phonics.s.prompt.mp3",
+    "text": "Dengarkan baik-baik: sss, sss! Ketuk gambar yang bunyi awalnya seperti Sun!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "praise.amazing",
+    "outputFile": "public/audio/id/praise.amazing.mp3",
+    "text": "Keren banget! Penjelajah kecil yang pintar!",
+    "tone": "Pujian ceria dan hangat"
+  },
+  {
+    "key": "praise.celebrate",
+    "outputFile": "public/audio/id/praise.celebrate.mp3",
+    "text": "Yeay! Kamu dapat stiker emas baru nih!",
+    "tone": "Sorakan hangat merayakan keberhasilan"
+  },
+  {
+    "key": "praise.great_job",
+    "outputFile": "public/audio/id/praise.great_job.mp3",
+    "text": "Wah, pintar banget! Kamu berhasil!",
+    "tone": "Pujian ceria dan hangat"
+  },
+  {
+    "key": "world.empathy.angry_breath",
+    "outputFile": "public/audio/id/world.empathy.angry_breath.mp3",
+    "text": "Sam merasa kesal karena baloknya jatuh. Apa yang bisa membantu Sam merasa tenang?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.empathy.calm_story",
+    "outputFile": "public/audio/id/world.empathy.calm_story.mp3",
+    "text": "Noah merasa gelisah sebelum tidur. Apa yang bisa membantu Noah merasa tenang?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.empathy.happy_cheer",
+    "outputFile": "public/audio/id/world.empathy.happy_cheer.mp3",
+    "text": "Temanmu baru saja membuat jembatan hebat dan merasa bangga! Apa yang bisa kamu lakukan?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.empathy.lonely_play",
+    "outputFile": "public/audio/id/world.empathy.lonely_play.mp3",
+    "text": "Mia duduk sendirian dan terlihat sedih. Sikap baik apa yang bisa kita lakukan?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.empathy.sad_friend",
+    "outputFile": "public/audio/id/world.empathy.sad_friend.mp3",
+    "text": "Es krim Maya jatuh dan ia merasa sedih. Apa yang bisa kita lakukan untuk menghibur Maya?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.empathy.share_ball",
+    "outputFile": "public/audio/id/world.empathy.share_ball.mp3",
+    "text": "Leo punya dua bola, sedangkan temannya tidak punya. Bagaimana cara bermain yang baik?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.angry_tower",
+    "outputFile": "public/audio/id/world.feel.angry_tower.mp3",
+    "text": "Menara balok tinggi milik Sam tersenggol sampai jatuh. Bagaimana perasaan Sam?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.calm_bedtime",
+    "outputFile": "public/audio/id/world.feel.calm_bedtime.mp3",
+    "text": "Aria menarik napas pelan di bawah langit berbintang. Bagaimana perasaan Aria?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.happy_gift",
+    "outputFile": "public/audio/id/world.feel.happy_gift.mp3",
+    "text": "Leo mendapat bola mainan baru untuk ulang tahunnya! Bagaimana perasaan Leo?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.happy_puppy",
+    "outputFile": "public/audio/id/world.feel.happy_puppy.mp3",
+    "text": "Mia sedang memeluk anak anjing kecilnya yang lucu! Bagaimana perasaan Mia?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.sad_icecream",
+    "outputFile": "public/audio/id/world.feel.sad_icecream.mp3",
+    "text": "Es krim Maya jatuh ke tanah. Bagaimana perasaan Maya?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.feel.sad_rain",
+    "outputFile": "public/audio/id/world.feel.sad_rain.mp3",
+    "text": "Noah ingin bermain di luar, tapi tiba-tiba turun hujan. Bagaimana perasaan Noah?",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.habitat.day_night",
+    "outputFile": "public/audio/id/world.habitat.day_night.mp3",
+    "text": "Kelompokkan benda langit yang terlihat saat Siang atau Malam!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.habitat.land_water",
+    "outputFile": "public/audio/id/world.habitat.land_water.mp3",
+    "text": "Kelompokkan setiap hewan ke tempat hidupnya di Darat atau Air!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "world.habitat.living_nonliving",
+    "outputFile": "public/audio/id/world.habitat.living_nonliving.mp3",
+    "text": "Kelompokkan mana Makhluk Hidup dan mana Mainan atau Benda Mati!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  }
+]

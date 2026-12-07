@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #FFFDF8;
+  --bg-sky: #9FD4F3;
+  --ink-primary: #141414;
+  --hud-gold-top: #FBD572;
+  --hud-gold-mid: #F3B940;
+  --hud-gold-bot: #E5A024;
+  --hud-border: #8D430C;
+  --hud-shadow: #7C3707;
+  --hud-active: #9E3E05;
+  --phonics-main: #EA580C;
+  --math-main: #16A34A;
+  --world-main: #6F4CE2;
+  --hint-glow: #F59E0B;
+}
+
+body {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  overscroll-behavior: none;
+}
+
+.gold-pill {
+  background: linear-gradient(180deg, #FBD572 0%, #F3B940 58%, #E5A024 100%);
+  border: 2px solid #8D430C;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.68), 0 3px 0 #7C3707, 0 6px 12px rgba(92, 42, 8, 0.22);
+  color: #4A1F04;
+}
+
+.gold-btn {
+  background: linear-gradient(180deg, #FBD572 0%, #F2B63D 55%, #E19A20 100%);
+  border: 2px solid #8D430C;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 3px 0 #7C3707, 0 5px 10px rgba(92, 42, 8, 0.22);
+  color: #4A1F04;
+  transition: transform 130ms ease, box-shadow 130ms ease;
+}
+
+.gold-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #7C3707;
+}
+
+.gold-dock {
+  background: linear-gradient(180deg, #FAD36E 0%, #EEAE34 62%, #DF971D 100%);
+  border: 2.5px solid #8D430C;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 5px 0 #7C3707, 0 12px 24px rgba(24, 42, 60, 0.34);
+}
+
+.gold-card {
+  background: #FFFDF8;
+  border: 1.5px solid #E8D0A0;
+  box-shadow: 0 8px 22px rgba(138, 92, 24, 0.1), 0 2px 0 #E5C994;
+}
+
+.sky-bg {
+  background: linear-gradient(180deg, #9FD4F3 0%, #CEEAFB 24%, #EEF8FD 42%, #FFFDF8 56%);
+}
+
+/* Dribbble Screen 3 Sunny Lesson Canvas & Candy-3D Toy Tiles */
+.screen3-bg {
+  background: linear-gradient(180deg, #FFE878 0%, #FFF3B0 58%, #FCE995 100%);
+}
+
+.screen3-card {
+  background: #FCF9EE;
+  box-shadow: 0 20px 44px rgba(176, 126, 20, 0.2), 0 4px 12px rgba(176, 126, 20, 0.1);
+}
+
+.screen3-pill {
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(176, 126, 20, 0.18), 0 2px 4px rgba(176, 126, 20, 0.08);
+}
+
+.candy-tile {
+  transition: transform 130ms cubic-bezier(.34,1.56,.64,1), box-shadow 130ms ease;
+}
+.candy-tile:active:not(:disabled) {
+  transform: translateY(3px) scale(0.98);
+}
+.candy-pink {
+  background: linear-gradient(180deg, #FF6792 0%, #F24C7C 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), 0 6px 0 #C72F5B, 0 10px 18px rgba(199, 47, 91, 0.22);
+}
+.candy-blue {
+  background: linear-gradient(180deg, #52AEFF 0%, #2C98FF 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), 0 6px 0 #1A74CC, 0 10px 18px rgba(26, 116, 204, 0.22);
+}
+.candy-green {
+  background: linear-gradient(180deg, #6FD64E 0%, #54B936 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), 0 6px 0 #398B20, 0 10px 18px rgba(57, 139, 32, 0.22);
+}
+.candy-amber {
+  background: linear-gradient(180deg, #FFD84D 0%, #FFC81E 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 6px 0 #D49A08, 0 10px 18px rgba(212, 154, 8, 0.22);
+}
+.candy-purple {
+  background: linear-gradient(180deg, #A670FF 0%, #8E4CF6 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), 0 6px 0 #6A2BD1, 0 10px 18px rgba(106, 43, 209, 0.22);
+}
+
+@keyframes floatPin {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-5px); }
+}
+
+@keyframes activeHalo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 71, 0.85), 0 5px 0 var(--pin-shadow, #9A3412); }
+  50% { box-shadow: 0 0 0 11px rgba(255, 212, 71, 0), 0 5px 0 var(--pin-shadow, #9A3412); }
+}
+
+@keyframes dashMarch {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gentleWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-1.5deg); }
+  75% { transform: translateX(6px) rotate(1.5deg); }
+}
+
+@keyframes hintGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 6px 0 #D98A12; }
+  50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0), 0 6px 0 #D98A12; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.75); opacity: 0.4; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bubbleBob {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+@keyframes basketSquish {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.88); }
+  65% { transform: scale(0.95, 1.07); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes sparkleOut {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--sx, 0px), var(--sy, -36px)) scale(1.2); opacity: 0; }
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes bunnyMunch {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-4px) scale(1.06, 0.94); }
+  50% { transform: translateY(0) scale(0.96, 1.05); }
+  75% { transform: translateY(-3px) scale(1.04, 0.96); }
+}
+
+@keyframes earWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes riverWave {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-18px); }
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes soundRipple {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes bridgeHop {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-14px); }
+  50% { transform: translateY(0px); }
+  75% { transform: translateY(-12px); }
+}
+
+@keyframes rainFall {
+  0% { transform: translate(0px, -16px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translate(-10px, 28px); opacity: 0; }
+}
+
+@keyframes calmBreathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.4; }
+  50% { transform: scale(1.16); opacity: 0.85; }
+}
+
+.anim-float { animation: floatPin 3s ease-in-out infinite; }
+.anim-halo { animation: activeHalo 1.6s ease-in-out infinite; }
+.anim-march { animation: dashMarch 1.4s linear infinite; }
+.anim-wobble { animation: gentleWobble 0.35s ease-in-out; }
+.anim-hint { animation: hintGlow 1.35s ease-in-out infinite; border-color: #F59E0B !important; }
+.anim-pop { animation: popIn 0.28s cubic-bezier(.34,1.56,.64,1); }
+.anim-bubble { animation: bubbleBob 3.2s ease-in-out infinite; }
+.anim-squish { animation: basketSquish 0.45s cubic-bezier(.34,1.56,.64,1); }
+.anim-sparkle { animation: sparkleOut 0.65s ease-out forwards; }
+.anim-cloud { animation: cloudFloat 7s ease-in-out infinite; }
+.anim-munch { animation: bunnyMunch 0.48s ease-in-out; }
+.anim-ear { animation: earWiggle 2.6s ease-in-out infinite; transform-origin: 50% 85%; }
+.anim-wave { animation: riverWave 3.6s ease-in-out infinite; }
+.anim-twinkle { animation: twinkleStar 2.2s ease-in-out infinite; }
+.anim-ripple { animation: soundRipple 1.1s ease-out infinite; }
+.anim-hop { animation: bridgeHop 0.75s ease-in-out infinite; }
+.anim-rain { animation: rainFall 1.15s linear infinite; }
+.anim-breathe { animation: calmBreathe 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-halo, .anim-march, .anim-wobble, .anim-hint, .anim-pop, .anim-bubble, .anim-squish, .anim-sparkle, .anim-cloud, .anim-munch, .anim-ear, .anim-wave, .anim-twinkle, .anim-ripple, .anim-hop, .anim-rain, .anim-breathe {
+    animation: none !important;
+  }
+}
