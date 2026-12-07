@@ -157,26 +157,6 @@ describe('AudioManager & VoiceStudio Manifest', () => {
     expect(spokenUtterance.lang).toBe('id-ID');
   });
 
-  it('plays static hub.welcome MP3 for default name, and speaks personalized greeting for custom child name', async () => {
-    const ok = createMockAudio(false);
-    const synth = createMockSynth();
-    const mgr = new AudioManager({ audioFactory: ok.factory, speechSynth: synth });
-    mgr.setSettings('auto', true, 'id');
-
-    await mgr.playPersonalizedWelcome('Little Explorer');
-    expect(ok.created).toHaveLength(1);
-    expect(ok.created[0].src).toBe('/audio/id/hub.welcome.mp3');
-    expect(synth.spoken).toHaveLength(0);
-
-    await mgr.playPersonalizedWelcome('Alya');
-    expect(ok.created).toHaveLength(1); // did not play static Penjelajah Kecil MP3
-    expect(synth.spoken[0]).toContain('Hai, Alya!');
-
-    mgr.setSettings('auto', true, 'en');
-    await mgr.playPersonalizedWelcome('Kino');
-    expect(synth.spoken[1]).toContain('Hello, Kino!');
-  });
-
   it('every AUDIO_MANIFEST entry provides both English and Bahasa Indonesia scripts', () => {
     for (const [key, entry] of Object.entries(AUDIO_MANIFEST)) {
       expect(entry.voiceStudioText.trim().length, `${key} en text`).toBeGreaterThan(0);
