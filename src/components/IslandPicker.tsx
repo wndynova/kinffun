@@ -1,8 +1,9 @@
+import { useEffect, useRef, useState } from 'react';
 import type { ActivityId, ChildProfile, IslandId, IslandMeta, Language } from '../types/kinffun';
-import { ACTIVITIES } from '../curriculum';
+import { ACTIVITIES, isActivityUnlocked } from '../curriculum';
 import { UI_COPY, localizeActivity, localizeIsland } from '../i18n/translations';
 import { AssetArtwork } from './AssetArtwork';
-import { BackIcon, CheckIcon, SpeakerIcon, StarIcon } from './HudIcons';
+import { BackIcon, CheckIcon, LockIcon, SpeakerIcon, StarIcon } from './HudIcons';
 
 interface IslandPickerProps {
   island: IslandMeta;
@@ -11,6 +12,7 @@ interface IslandPickerProps {
   onBack: () => void;
   onReplayIntro: () => void;
   onSelectActivity: (activityId: ActivityId) => void;
+  onLockedTap?: () => void;
 }
 
 interface IslandHeroTheme {
@@ -192,10 +194,34 @@ export function IslandPicker({
   onBack,
   onReplayIntro,
   onSelectActivity,
+  onLockedTap,
 }: IslandPickerProps) {
   const copy = UI_COPY[language];
   const island = localizeIsland(rawIsland, language);
   const heroTheme = ISLAND_HERO_THEMES[island.id];
+  const [wobbleId, setWobbleId] = useState<ActivityId | null>(null);
+  const wobbleTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (wobbleTimerRef.current !== null) {
+        window.clearTimeout(wobbleTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCardClick = (activityId: ActivityId, unlocked: boolean) => {
+    if (unlocked) {
+      onSelectActivity(activityId);
+      return;
+    }
+    setWobbleId(activityId);
+    onLockedTap?.();
+    if (wobbleTimerRef.current !== null) {
+      window.clearTimeout(wobbleTimerRef.current);
+    }
+    wobbleTimerRef.current = window.setTimeout(() => setWobbleId(null), 500);
+  };
 
   const completedInIsland = island.activities.filter((id) =>
     profile.completedActivities.includes(id)
@@ -330,10 +356,13 @@ export function IslandPicker({
 
         {/* 2 Playful Toy-Box Activity Cards (Non-Rigid, Expressive, Per-Game Theme) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 my-auto pb-4">
-          {island.activities.map((activityId) => {
+          {island.activities.map((activityId, idx) => {
             const act = localizeActivity(ACTIVITIES[activityId], language);
             const cardTheme = ACTIVITY_CARD_THEMES[activityId];
             const isDone = profile.completedActivities.includes(activityId);
+            const unlocked = isActivityUnlocked(activityId, profile.completedActivities);
+            const isWobbling = wobbleId === activityId;
+            const stepNumber = idx + 1;
 
             return (
               <button
@@ -341,8 +370,14 @@ export function IslandPicker({
                 type="button"
                 data-testid={`activity-card-${act.id}`}
                 data-card-theme={cardTheme.id}
-                onClick={() => onSelectActivity(act.id)}
-                className="group relative rounded-[32px] bg-[#FCF9EE] text-left overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1.5 active:translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+                data-locked={unlocked ? 'false' : 'true'}
+                aria-disabled={!unlocked}
+                onClick={() => handleCardClick(act.id, unlocked)}
+                className={`group relative rounded-[32px] bg-[#FCF9EE] text-left overflow-hidden flex flex-col justify-between transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
+                  unlocked
+                    ? 'hover:-translate-y-1.5 active:translate-y-0.5 active:scale-[0.98] cursor-pointer'
+                    : 'opacity-85 cursor-not-allowed'
+                } ${isWobbling ? 'anim-wobble' : ''}`}
                 style={{
                   boxShadow:
                     '0 18px 36px rgba(170, 125, 20, 0.2), 0 4px 10px rgba(170, 125, 20, 0.1)',
@@ -350,24 +385,35 @@ export function IslandPicker({
               >
                 {/* Colorful Curved Scenic Mini-Diorama Header */}
                 <div
-                  className="relative h-24 w-full overflow-hidden"
+                  className={`relative h-24 w-full overflow-hidden ${!unlocked ? 'grayscale-[60%]' : ''}`}
                   style={{ background: cardTheme.bannerBg }}
                 >
                   <CardHeaderScene activityId={act.id} />
 
-                  {/* Floating Completed Ribbon Badge */}
-                  {isDone && (
+                  {/* Step Order Pill */}
+                  <span className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/92 text-[#1E2430] text-[11px] font-extrabold shadow-sm">
+                    {copy.stepLabel(stepNumber)}
+                  </span>
+
+                  {/* Floating Completed or Locked Ribbon Badge */}
+                  {isDone ? (
                     <span className="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-white/95 text-emerald-700 text-xs font-extrabold shadow-md flex items-center gap-1 anim-pop">
                       <CheckIcon className="w-3.5 h-3.5" />
                       {copy.doneBadge}
                     </span>
-                  )}
+                  ) : !unlocked ? (
+                    <span className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/95 text-slate-600 shadow-md flex items-center justify-center">
+                      <LockIcon className="w-4 h-4" />
+                    </span>
+                  ) : null}
                 </div>
 
                 {/* Pop-Out Floating 3D Toy Medallion overlapping the scenic wave */}
                 <div className="relative z-20 px-5 -mt-12 flex items-end justify-between">
                   <div
-                    className={`w-24 h-24 rounded-[26px] bg-white p-2 shadow-[0_10px_22px_rgba(40,35,20,0.16)] border-4 border-[#FCF9EE] transition-transform duration-300 ${cardTheme.tiltClass} group-hover:scale-110`}
+                    className={`w-24 h-24 rounded-[26px] bg-white p-2 shadow-[0_10px_22px_rgba(40,35,20,0.16)] border-4 border-[#FCF9EE] transition-transform duration-300 ${
+                      unlocked ? `${cardTheme.tiltClass} group-hover:scale-110` : 'grayscale-[55%]'
+                    }`}
                   >
                     <AssetArtwork
                       assetKey={act.iconAsset}
@@ -377,10 +423,10 @@ export function IslandPicker({
                   </div>
 
                   {/* Mini 3-Star Progress Row */}
-                  <div className="flex items-center gap-1 pb-1" aria-label={isDone ? 'Completed' : 'Ready to play'}>
-                    {[1, 2, 3].map((idx) => (
+                  <div className="flex items-center gap-1 pb-1" aria-label={isDone ? 'Completed' : unlocked ? 'Ready to play' : 'Locked'}>
+                    {[1, 2, 3].map((starIdx) => (
                       <StarIcon
-                        key={idx}
+                        key={starIdx}
                         filled={isDone}
                         className={`w-5 h-5 transition-transform ${
                           isDone ? 'scale-105' : 'opacity-45'
@@ -390,7 +436,7 @@ export function IslandPicker({
                   </div>
                 </div>
 
-                {/* Warm Cream Story Body + Chunky Candy-3D Play CTA */}
+                {/* Warm Cream Story Body + Chunky Candy-3D Play CTA or Locked Hint */}
                 <div className="px-5 pt-3 pb-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
                     <h2 className="text-xl font-extrabold text-[#1E2430] leading-snug">
@@ -401,14 +447,21 @@ export function IslandPicker({
                     </p>
                   </div>
 
-                  <div
-                    className={`candy-tile ${cardTheme.ctaClass} min-h-[52px] px-5 rounded-[20px] flex items-center justify-center gap-2 text-sm sm:text-base font-extrabold text-white`}
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5 fill-current">
-                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
-                    </svg>
-                    <span>{copy.startPlaying}</span>
-                  </div>
+                  {unlocked ? (
+                    <div
+                      className={`candy-tile ${cardTheme.ctaClass} min-h-[52px] px-5 rounded-[20px] flex items-center justify-center gap-2 text-sm sm:text-base font-extrabold text-white`}
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5 fill-current">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                      </svg>
+                      <span>{copy.startPlaying}</span>
+                    </div>
+                  ) : (
+                    <div className="min-h-[52px] px-4 rounded-[20px] bg-slate-200/90 text-slate-600 flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold border-2 border-slate-300/80">
+                      <LockIcon className="w-4 h-4 shrink-0" />
+                      <span>{copy.lockedActivityHint(stepNumber - 1)}</span>
+                    </div>
+                  )}
                 </div>
               </button>
             );

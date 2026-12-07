@@ -1,10 +1,44 @@
-import type { ActivityId, ActivityRound, Stage } from '../types/kinffun';
+import type { ActivityId, ActivityRound, IslandId, Stage } from '../types/kinffun';
 import { ACTIVITIES, ISLANDS } from './islands';
 import { LETTER_BASKET_BANK, SOUND_SAFARI_BANK } from './phonics';
 import { COUNT_FEED_BANK, PATTERN_BRIDGE_BANK } from './math';
 import { FEELINGS_MIRROR_BANK, HABITAT_SORT_BANK } from './world';
 
 export { ISLANDS, ACTIVITIES };
+
+export function isIslandCompleted(
+  islandId: IslandId,
+  completedActivities: ActivityId[]
+): boolean {
+  const island = ISLANDS.find((i) => i.id === islandId);
+  if (!island) return false;
+  return island.activities.every((a) => completedActivities.includes(a));
+}
+
+export function isIslandUnlocked(
+  islandId: IslandId,
+  completedActivities: ActivityId[]
+): boolean {
+  const idx = ISLANDS.findIndex((i) => i.id === islandId);
+  if (idx <= 0) return idx === 0;
+  return ISLANDS.slice(0, idx).every((prev) =>
+    prev.activities.every((a) => completedActivities.includes(a))
+  );
+}
+
+export function isActivityUnlocked(
+  activityId: ActivityId,
+  completedActivities: ActivityId[]
+): boolean {
+  const meta = ACTIVITIES[activityId];
+  if (!meta) return false;
+  if (!isIslandUnlocked(meta.islandId, completedActivities)) return false;
+  const island = ISLANDS.find((i) => i.id === meta.islandId);
+  if (!island) return false;
+  const idx = island.activities.indexOf(activityId);
+  if (idx <= 0) return idx === 0;
+  return island.activities.slice(0, idx).every((prev) => completedActivities.includes(prev));
+}
 
 export function getActivityBank(activityId: ActivityId, stage: Stage): ActivityRound[] {
   switch (activityId) {

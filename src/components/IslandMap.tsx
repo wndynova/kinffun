@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChildProfile, IslandId, Language } from '../types/kinffun';
-import { ISLANDS } from '../curriculum';
+import { ISLANDS, isIslandCompleted, isIslandUnlocked } from '../curriculum';
 import { UI_COPY, localizeIsland } from '../i18n/translations';
 import { AssetArtwork } from './AssetArtwork';
-import { CheckIcon, HeartIcon, HomeIcon, SpeakerIcon, StarIcon, TrophyIcon } from './HudIcons';
+import { CheckIcon, HeartIcon, HomeIcon, LockIcon, SpeakerIcon, StarIcon, TrophyIcon } from './HudIcons';
 import { ParentGateButton } from './ParentGateButton';
 
 interface IslandMapProps {
   profile: ChildProfile;
   language: Language;
   onSelectIsland: (islandId: IslandId) => void;
+  onLockedTap?: () => void;
   onPlayWelcome: () => void;
   onOpenParent: () => void;
   onEditProfile?: () => void;
@@ -21,10 +22,7 @@ const ADVENTURE_PATH_D =
 function countCompletedIslands(profile: ChildProfile): number {
   let done = 0;
   for (const island of ISLANDS) {
-    const hasAnyCompleted = island.activities.some((a) =>
-      profile.completedActivities.includes(a)
-    );
-    if (hasAnyCompleted) done++;
+    if (isIslandCompleted(island.id, profile.completedActivities)) done++;
   }
   return done;
 }
@@ -33,6 +31,7 @@ export function IslandMap({
   profile,
   language,
   onSelectIsland,
+  onLockedTap,
   onPlayWelcome,
   onOpenParent,
   onEditProfile,
@@ -43,6 +42,38 @@ export function IslandMap({
     (sum, item) => sum + item.starsEarned,
     0
   );
+  const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+  const [wobbleIslandId, setWobbleIslandId] = useState<IslandId | null>(null);
+  const noticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const currentStepIsland =
+    ISLANDS.find((i) => !isIslandCompleted(i.id, profile.completedActivities)) ?? ISLANDS[0];
+
+  const handleIslandTap = (islandId: IslandId) => {
+    if (isIslandUnlocked(islandId, profile.completedActivities)) {
+      onSelectIsland(islandId);
+      return;
+    }
+    const reqIsland = localizeIsland(currentStepIsland, language);
+    setLockedNotice(copy.lockedIslandHint(reqIsland.name));
+    setWobbleIslandId(islandId);
+    onLockedTap?.();
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    noticeTimerRef.current = window.setTimeout(() => {
+      setLockedNotice(null);
+      setWobbleIslandId(null);
+    }, 2400);
+  };
 
   // Determine target fraction along the winding island road
   const targetFraction =
@@ -201,33 +232,63 @@ export function IslandMap({
           </button>
         </header>
 
+        {/* Locked Step Friendly Notice Toast */}
+        {lockedNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="locked-island-notice"
+            className="absolute top-[86px] inset-x-5 z-30 flex justify-center pointer-events-none"
+          >
+            <div className="px-4 py-2 rounded-full bg-[#FFFDF7]/95 border-2 border-[#F5B538] shadow-lg text-xs sm:text-sm font-extrabold text-[#8D430C] flex items-center gap-2 anim-pop">
+              <LockIcon className="w-4 h-4 text-[#D97706] shrink-0" />
+              <span>{lockedNotice}</span>
+            </div>
+          </div>
+        )}
+
         {/* 3 Super Fun 3D Clay Checkpoint Pins */}
         {ISLANDS.map((rawIsland) => {
           const island = localizeIsland(rawIsland, language);
-          const isCompleted = island.activities.some((a) =>
-            profile.completedActivities.includes(a)
-          );
-          const isNextActive = completedIslands + 1 === island.order;
+          const isCompleted = isIslandCompleted(island.id, profile.completedActivities);
+          const isUnlocked = isIslandUnlocked(island.id, profile.completedActivities);
+          const isNextActive = isUnlocked && !isCompleted;
+          const isWobbling = wobbleIslandId === island.id;
 
           return (
             <button
               key={island.id}
               type="button"
-              onClick={() => onSelectIsland(island.id)}
-              className="anim-float absolute z-20 flex flex-col items-center cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 rounded-3xl"
+              data-testid={`island-pin-${island.id}`}
+              data-locked={isUnlocked ? 'false' : 'true'}
+              aria-disabled={!isUnlocked}
+              onClick={() => handleIslandTap(island.id)}
+              className={`${
+                isUnlocked ? 'anim-float cursor-pointer' : 'cursor-not-allowed'
+              } ${
+                isWobbling ? 'anim-wobble' : ''
+              } absolute z-20 flex flex-col items-center focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 rounded-3xl`}
               style={{
                 left: `${island.mapPosition.leftPct}%`,
                 top: `${island.mapPosition.topPct}%`,
-                animationDelay: `${(island.order - 1) * 0.35}s`,
+                animationDelay: isUnlocked ? `${(island.order - 1) * 0.35}s` : undefined,
               }}
             >
               <div
-                className={`relative w-[72px] h-[72px] rounded-[22px] p-1 bg-white border-[3px] overflow-hidden ${
-                  isNextActive ? 'anim-halo border-[#FFD447]' : isCompleted ? 'border-emerald-400' : 'border-white'
+                className={`relative w-[72px] h-[72px] rounded-[22px] p-1 bg-white border-[3px] overflow-hidden transition ${
+                  !isUnlocked
+                    ? 'border-slate-200 opacity-80 grayscale-[45%]'
+                    : isNextActive
+                      ? 'anim-halo border-[#FFD447]'
+                      : isCompleted
+                        ? 'border-emerald-400'
+                        : 'border-white'
                 }`}
                 style={{
-                  ['--pin-shadow' as string]: island.shadowColor,
-                  boxShadow: `0 5px 0 ${island.shadowColor}, 0 10px 18px rgba(0,0,0,0.32)`,
+                  ['--pin-shadow' as string]: isUnlocked ? island.shadowColor : '#64748B',
+                  boxShadow: isUnlocked
+                    ? `0 5px 0 ${island.shadowColor}, 0 10px 18px rgba(0,0,0,0.32)`
+                    : '0 4px 0 #64748B, 0 8px 14px rgba(0,0,0,0.22)',
                 }}
               >
                 <AssetArtwork
@@ -235,16 +296,38 @@ export function IslandMap({
                   alt={island.name}
                   className="w-full h-full object-cover rounded-[16px]"
                 />
+                {!isUnlocked && (
+                  <div className="absolute inset-0 bg-slate-900/25 flex items-center justify-center rounded-[18px]">
+                    <span className="w-8 h-8 rounded-full bg-white/95 text-slate-700 shadow flex items-center justify-center">
+                      <LockIcon className="w-4 h-4" />
+                    </span>
+                  </div>
+                )}
                 <span
                   className="absolute -top-0.5 -right-0.5 w-6 h-6 rounded-full text-white text-[11px] font-extrabold border-2 border-white flex items-center justify-center"
-                  style={{ background: isCompleted ? '#16A34A' : island.accentColor }}
+                  style={{
+                    background: !isUnlocked
+                      ? '#64748B'
+                      : isCompleted
+                        ? '#16A34A'
+                        : island.accentColor,
+                  }}
                 >
-                  {isCompleted ? <CheckIcon className="w-3.5 h-3.5" /> : island.order}
+                  {isCompleted ? (
+                    <CheckIcon className="w-3.5 h-3.5" />
+                  ) : !isUnlocked ? (
+                    <LockIcon className="w-3 h-3" />
+                  ) : (
+                    island.order
+                  )}
                 </span>
               </div>
               <span
                 className="mt-1 px-3 py-0.5 rounded-full text-xs font-extrabold text-white shadow-md whitespace-nowrap"
-                style={{ background: island.shadowColor, border: '2px solid #FFF' }}
+                style={{
+                  background: isUnlocked ? island.shadowColor : '#64748B',
+                  border: '2px solid #FFF',
+                }}
               >
                 {island.name}
               </span>
@@ -278,27 +361,51 @@ export function IslandMap({
             </button>
             <button
               type="button"
-              onClick={() => onSelectIsland('phonics_bay')}
+              onClick={() => handleIslandTap('phonics_bay')}
               aria-label="Go to Phonics Bay"
-              className="w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs hover:bg-amber-200/60 transition"
+              data-locked={isIslandUnlocked('phonics_bay', profile.completedActivities) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('phonics_bay', profile.completedActivities)}
+              className="relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs hover:bg-amber-200/60 transition"
             >
               ABC
             </button>
             <button
               type="button"
-              onClick={() => onSelectIsland('number_meadow')}
+              onClick={() => handleIslandTap('number_meadow')}
               aria-label="Go to Number Meadow"
-              className="w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs hover:bg-amber-200/60 transition"
+              data-locked={isIslandUnlocked('number_meadow', profile.completedActivities) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('number_meadow', profile.completedActivities)}
+              className={`relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] font-extrabold text-xs transition ${
+                isIslandUnlocked('number_meadow', profile.completedActivities)
+                  ? 'hover:bg-amber-200/60'
+                  : 'opacity-45 cursor-not-allowed'
+              }`}
             >
               123
+              {!isIslandUnlocked('number_meadow', profile.completedActivities) && (
+                <span className="absolute top-1.5 right-1.5 text-[#5A2606]">
+                  <LockIcon className="w-3 h-3" />
+                </span>
+              )}
             </button>
             <button
               type="button"
-              onClick={() => onSelectIsland('wonder_woods')}
+              onClick={() => handleIslandTap('wonder_woods')}
               aria-label="Go to Wonder Woods"
-              className="w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] hover:bg-amber-200/60 transition"
+              data-locked={isIslandUnlocked('wonder_woods', profile.completedActivities) ? 'false' : 'true'}
+              aria-disabled={!isIslandUnlocked('wonder_woods', profile.completedActivities)}
+              className={`relative w-14 h-14 rounded-full flex items-center justify-center text-[#5A2606] transition ${
+                isIslandUnlocked('wonder_woods', profile.completedActivities)
+                  ? 'hover:bg-amber-200/60'
+                  : 'opacity-45 cursor-not-allowed'
+              }`}
             >
               <HeartIcon className="w-5 h-5" />
+              {!isIslandUnlocked('wonder_woods', profile.completedActivities) && (
+                <span className="absolute top-1.5 right-1.5 text-[#5A2606]">
+                  <LockIcon className="w-3 h-3" />
+                </span>
+              )}
             </button>
             <ParentGateButton onUnlock={onOpenParent} language={language} />
           </div>

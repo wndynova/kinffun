@@ -17,8 +17,15 @@ import {
   updateSettings,
 } from './storage/StorageAdapter';
 import { AudioManager } from './audio/AudioManager';
-import { ACTIVITIES, ISLANDS, buildSessionRounds } from './curriculum';
-import { localizeActivity, localizeRound } from './i18n/translations';
+import {
+  ACTIVITIES,
+  ISLANDS,
+  buildSessionRounds,
+  isActivityUnlocked,
+  isIslandCompleted,
+  isIslandUnlocked,
+} from './curriculum';
+import { UI_COPY, localizeActivity, localizeRound } from './i18n/translations';
 import { ACTIVITY_REGISTRY } from './engines/registry';
 import { TapToPlayGate } from './components/TapToPlayGate';
 import { IslandMap } from './components/IslandMap';
@@ -63,12 +70,20 @@ export function App() {
   const handleSelectIsland = (islandId: IslandId) => {
     const island = ISLANDS.find((i) => i.id === islandId);
     if (!island) return;
+    if (!isIslandUnlocked(islandId, profile.completedActivities)) {
+      audio.playSfx('wobble');
+      return;
+    }
     audio.playSfx('pop');
     setScreen({ view: 'island', islandId });
     void audio.play(island.introAudioKey);
   };
 
   const handleSelectActivity = (activityId: ActivityId) => {
+    if (!isActivityUnlocked(activityId, profile.completedActivities)) {
+      audio.playSfx('wobble');
+      return;
+    }
     const rounds = buildSessionRounds(activityId, profile.stage, 5);
     audio.playSfx('pop');
     setScreen({ view: 'play', activityId, rounds });
@@ -131,6 +146,7 @@ export function App() {
         profile={profile}
         language={language}
         onSelectIsland={handleSelectIsland}
+        onLockedTap={() => audio.playSfx('wobble')}
         onPlayWelcome={() => void audio.play('hub.welcome')}
         onEditProfile={() => {
           audio.stop();
@@ -156,6 +172,7 @@ export function App() {
         }}
         onReplayIntro={() => void audio.play(island.introAudioKey)}
         onSelectActivity={handleSelectActivity}
+        onLockedTap={() => audio.playSfx('wobble')}
       />
     );
   } else if (screen.view === 'play') {
@@ -177,14 +194,16 @@ export function App() {
     });
   } else if (screen.view === 'reward') {
     const meta = ACTIVITIES[screen.activityId];
+    const islandDone = isIslandCompleted(meta.islandId, profile.completedActivities);
     content = (
       <RewardCelebration
         activity={meta}
         starsEarned={screen.starsEarned}
         language={language}
+        continueLabel={islandDone ? UI_COPY[language].backToMap : UI_COPY[language].nextStep}
         onContinue={() => {
           audio.stop();
-          setScreen({ view: 'map' });
+          setScreen(islandDone ? { view: 'map' } : { view: 'island', islandId: meta.islandId });
         }}
       />
     );

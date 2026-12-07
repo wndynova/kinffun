@@ -58,4 +58,39 @@ describe('IslandPicker redesigned curriculum cards', () => {
     fireEvent.click(screen.getByRole('button', { name: /play island voice/i }));
     expect(onReplay).toHaveBeenCalledTimes(1);
   });
+
+  it('locks Step 2 activity until Step 1 is completed and notifies on locked tap', () => {
+    const onSelect = vi.fn();
+    const onLockedTap = vi.fn();
+    const freshProfile: ChildProfile = {
+      ...MOCK_PROFILE,
+      completedActivities: [],
+    };
+
+    render(
+      <IslandPicker
+        island={ISLANDS[0]}
+        profile={freshProfile}
+        language="id"
+        onBack={vi.fn()}
+        onReplayIntro={vi.fn()}
+        onSelectActivity={onSelect}
+        onLockedTap={onLockedTap}
+      />
+    );
+
+    const card1 = screen.getByTestId('activity-card-sound_safari');
+    const card2 = screen.getByTestId('activity-card-letter_basket');
+    expect(card1).toHaveAttribute('data-locked', 'false');
+    expect(card2).toHaveAttribute('data-locked', 'true');
+    expect(card2).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByText('Selesaikan Langkah 1 dulu')).toBeInTheDocument();
+
+    fireEvent.click(card2);
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onLockedTap).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(card1);
+    expect(onSelect).toHaveBeenCalledWith('sound_safari');
+  });
 });

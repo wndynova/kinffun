@@ -88,4 +88,26 @@ describe('Kinffun App Shell Integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /edit name and avatar/i }));
     expect(screen.getByLabelText(/your name/i)).toBeInTheDocument();
   });
+
+  it('blocks locked islands and step 2 activities until step 1 is completed', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /tap to play/i }));
+
+    // Island 1 unlocked, Islands 2 & 3 locked
+    expect(screen.getByTestId('island-pin-phonics_bay')).toHaveAttribute('data-locked', 'false');
+    expect(screen.getByTestId('island-pin-number_meadow')).toHaveAttribute('data-locked', 'true');
+    expect(screen.getByTestId('island-pin-wonder_woods')).toHaveAttribute('data-locked', 'true');
+
+    // Clicking locked Island 2 stays on Island Map and shows friendly notice
+    fireEvent.click(screen.getByTestId('island-pin-number_meadow'));
+    expect(screen.getByTestId('locked-island-notice')).toHaveTextContent(/finish phonics bay first/i);
+    expect(screen.queryByRole('heading', { name: /count & feed/i })).not.toBeInTheDocument();
+
+    // Clicking unlocked Island 1 opens picker where Step 2 (Letter Basket) is locked
+    fireEvent.click(screen.getByTestId('island-pin-phonics_bay'));
+    const step2Card = screen.getByTestId('activity-card-letter_basket');
+    expect(step2Card).toHaveAttribute('data-locked', 'true');
+    fireEvent.click(step2Card);
+    expect(screen.queryByRole('button', { name: /replay voice/i })).not.toBeInTheDocument();
+  });
 });

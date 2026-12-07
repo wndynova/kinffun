@@ -7,6 +7,7 @@ interface RewardCelebrationProps {
   activity: ActivityMeta;
   starsEarned: number;
   language: Language;
+  continueLabel?: string;
   onContinue: () => void;
 }
 
@@ -14,6 +15,7 @@ export function RewardCelebration({
   activity: rawActivity,
   starsEarned,
   language,
+  continueLabel,
   onContinue,
 }: RewardCelebrationProps) {
   const copy = UI_COPY[language];
@@ -52,7 +54,7 @@ export function RewardCelebration({
           onClick={onContinue}
           className="gold-btn w-full min-h-[60px] rounded-full text-lg font-extrabold"
         >
-          {copy.backToMap}
+          {continueLabel ?? copy.backToMap}
         </button>
       </div>
     </div>

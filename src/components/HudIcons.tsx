@@ -44,6 +44,15 @@ export function CheckIcon({ className = 'w-4 h-4' }: IconProps) {
   );
 }
 
+export function LockIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="11" width="16" height="10" rx="3" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  );
+}
+
 export function HomeIcon({ className = 'w-5 h-5', filled = false }: IconProps & { filled?: boolean }) {
   return filled ? (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">

@@ -24,6 +24,10 @@ export const UI_COPY: Record<
     holdShortHint: string;
     startPlaying: string;
     doneBadge: string;
+    stepLabel: (step: number) => string;
+    lockedIslandHint: (islandName: string) => string;
+    lockedActivityHint: (step: number) => string;
+    nextStep: string;
     stickerUnlocked: string;
     rewardSummary: (title: string, stars: number) => string;
     backToMap: string;
@@ -83,6 +87,10 @@ export const UI_COPY: Record<
     holdShortHint: 'Hold 3s',
     startPlaying: 'Start Playing',
     doneBadge: 'Done',
+    stepLabel: (step) => `Step ${step}`,
+    lockedIslandHint: (islandName) => `Finish ${islandName} first!`,
+    lockedActivityHint: (step) => `Finish Step ${step} first`,
+    nextStep: 'Continue to Next Step',
     stickerUnlocked: 'Sticker Unlocked!',
     rewardSummary: (title, stars) =>
       `You finished ${title} and earned ${stars} golden stars!`,
@@ -148,6 +156,10 @@ export const UI_COPY: Record<
     holdShortHint: 'Tahan 3 detik',
     startPlaying: 'Main Yuk!',
     doneBadge: 'Hebat!',
+    stepLabel: (step) => `Langkah ${step}`,
+    lockedIslandHint: (islandName) => `Selesaikan ${islandName} dulu ya!`,
+    lockedActivityHint: (step) => `Selesaikan Langkah ${step} dulu`,
+    nextStep: 'Lanjut ke Langkah Berikutnya',
     stickerUnlocked: 'Yeay! Dapat Stiker Baru!',
     rewardSummary: (title, stars) =>
       `Kamu sudah menamatkan ${title} dan dapat ${stars} bintang emas!`,

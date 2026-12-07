@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { ISLANDS, ACTIVITIES, buildSessionRounds, getActivityBank } from './index';
+import {
+  ISLANDS,
+  ACTIVITIES,
+  buildSessionRounds,
+  getActivityBank,
+  isActivityUnlocked,
+  isIslandCompleted,
+  isIslandUnlocked,
+} from './index';
 import { AUDIO_MANIFEST } from '../audio/manifest';
 import type { ActivityId, Stage, CountFeedRound, TapChoiceRound } from '../types/kinffun';
 
@@ -96,5 +104,40 @@ describe('Cambridge Early Years Curriculum Integrity', () => {
       expect(r.options.filter((o) => o.isCorrect)).toHaveLength(1);
       expect(r.promptSubtitle.toLowerCase()).toMatch(/help|feel better|kind|do/);
     }
+  });
+
+  it('enforces sequential step unlocking across islands and activities', () => {
+    // Fresh profile: only island 1 and its step 1 activity are unlocked
+    expect(isIslandUnlocked('phonics_bay', [])).toBe(true);
+    expect(isIslandUnlocked('number_meadow', [])).toBe(false);
+    expect(isIslandUnlocked('wonder_woods', [])).toBe(false);
+    expect(isActivityUnlocked('sound_safari', [])).toBe(true);
+    expect(isActivityUnlocked('letter_basket', [])).toBe(false);
+    expect(isActivityUnlocked('count_feed', [])).toBe(false);
+
+    // After finishing step 1 of island 1: step 2 of island 1 unlocks, island 2 stays locked
+    const step1Done: ActivityId[] = ['sound_safari'];
+    expect(isIslandCompleted('phonics_bay', step1Done)).toBe(false);
+    expect(isActivityUnlocked('letter_basket', step1Done)).toBe(true);
+    expect(isIslandUnlocked('number_meadow', step1Done)).toBe(false);
+
+    // After finishing both activities of island 1: island 2 + its step 1 unlock, step 2 & island 3 stay locked
+    const island1Done: ActivityId[] = ['sound_safari', 'letter_basket'];
+    expect(isIslandCompleted('phonics_bay', island1Done)).toBe(true);
+    expect(isIslandUnlocked('number_meadow', island1Done)).toBe(true);
+    expect(isActivityUnlocked('count_feed', island1Done)).toBe(true);
+    expect(isActivityUnlocked('pattern_bridge', island1Done)).toBe(false);
+    expect(isIslandUnlocked('wonder_woods', island1Done)).toBe(false);
+
+    // After finishing island 2 completely: island 3 + its step 1 unlock
+    const island2Done: ActivityId[] = [
+      'sound_safari',
+      'letter_basket',
+      'count_feed',
+      'pattern_bridge',
+    ];
+    expect(isIslandUnlocked('wonder_woods', island2Done)).toBe(true);
+    expect(isActivityUnlocked('feelings_mirror', island2Done)).toBe(true);
+    expect(isActivityUnlocked('habitat_sort', island2Done)).toBe(false);
   });
 });
