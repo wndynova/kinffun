@@ -5,6 +5,8 @@ export interface AudioElementLike {
   currentTime: number;
   play(): Promise<void>;
   pause(): void;
+  onended?: ((ev: Event) => unknown) | null;
+  onerror?: ((ev: Event | string) => unknown) | null;
 }
 
 export interface SpeechSynthLike {
@@ -26,6 +28,7 @@ export class AudioManager {
   private sfxEnabled = true;
   private language: Language = 'en';
   private activeAudio: AudioElementLike | null = null;
+  private activeWaitCancel: (() => void) | null = null;
   private playSeq = 0;
   private audioCtx: AudioContext | null = null;
   private readonly audioFactory: (src: string) => AudioElementLike;
@@ -73,8 +76,15 @@ export class AudioManager {
 
   stop(): void {
     this.playSeq += 1;
+    if (this.activeWaitCancel) {
+      const cancel = this.activeWaitCancel;
+      this.activeWaitCancel = null;
+      cancel();
+    }
     if (this.activeAudio) {
       try {
+        this.activeAudio.onended = null;
+        this.activeAudio.onerror = null;
         this.activeAudio.pause();
         this.activeAudio.currentTime = 0;
       } catch {
@@ -131,8 +141,95 @@ export class AudioManager {
     }
   }
 
-  private speakFallback(text: string, lang: Language): void {
-    if (!this.speechSynth) return;
+  /**
+   * Play a voice clip and resolve once playback actually finishes (`onended` / `onerror`),
+   * when `stop()` cancels it, or when `maxWaitMs` elapses — preventing premature audio cutoffs
+   * while adapting automatically to each language clip's real duration.
+   */
+  async playUntilEnded(audioKey: string, maxWaitMs = 4500): Promise<void> {
+    this.stop();
+    const seq = this.playSeq;
+    const entry = AUDIO_MANIFEST[audioKey];
+    if (!entry) return;
+
+    const lang = this.language;
+    const fallbackText = lang === 'id' ? entry.id.ttsFallbackText : entry.ttsFallbackText;
+
+    if (this.audioSource === 'tts_only') {
+      await this.speakFallbackAndWait(fallbackText, lang, seq, maxWaitMs);
+      return;
+    }
+
+    const base = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/');
+    const src = `${base}audio/${lang}/${entry.key}.mp3`;
+    let el: AudioElementLike | null = null;
+    try {
+      el = this.audioFactory(src);
+      this.activeAudio = el;
+
+      let settled = false;
+      let finishWait: () => void = () => {};
+      const endedPromise = new Promise<void>((resolve) => {
+        const timer = window.setTimeout(() => done(), maxWaitMs);
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          if (el) {
+            el.onended = null;
+            el.onerror = null;
+          }
+          if (this.activeWaitCancel === done) {
+            this.activeWaitCancel = null;
+          }
+          resolve();
+        };
+        finishWait = done;
+        this.activeWaitCancel = done;
+        if (el) {
+          el.onended = done;
+          el.onerror = done;
+        }
+      });
+
+      await el.play();
+      if (seq !== this.playSeq) {
+        try {
+          el.pause();
+          el.currentTime = 0;
+        } catch {
+          // Ignore pause errors
+        }
+        finishWait();
+        return;
+      }
+
+      await endedPromise;
+    } catch {
+      if (this.activeWaitCancel) {
+        const cancel = this.activeWaitCancel;
+        this.activeWaitCancel = null;
+        cancel();
+      }
+      if (seq !== this.playSeq) return;
+      if (this.activeAudio === el) {
+        this.activeAudio = null;
+      }
+      if (this.audioSource === 'auto') {
+        await this.speakFallbackAndWait(fallbackText, lang, seq, maxWaitMs);
+      }
+    }
+  }
+
+  private speakFallback(
+    text: string,
+    lang: Language,
+    onDone?: () => void
+  ): void {
+    if (!this.speechSynth) {
+      onDone?.();
+      return;
+    }
     try {
       const targetLang = lang === 'id' ? 'id-ID' : 'en-GB';
       const UtteranceCtor =
@@ -144,6 +241,7 @@ export class AudioManager {
               rate = 0.9;
               pitch = 1.08;
               onend: (() => void) | null = null;
+              onerror: (() => void) | null = null;
               constructor(t: string) {
                 this.text = t;
               }
@@ -153,6 +251,10 @@ export class AudioManager {
       utterance.lang = targetLang;
       utterance.rate = 0.9;
       utterance.pitch = 1.08;
+      if (onDone) {
+        utterance.onend = onDone;
+        utterance.onerror = onDone;
+      }
 
       const voices = this.speechSynth.getVoices?.() ?? [];
       const prefix = lang === 'id' ? 'id' : 'en';
@@ -165,8 +267,32 @@ export class AudioManager {
 
       this.speechSynth.speak(utterance);
     } catch {
-      // Ignore browser speech errors gracefully
+      onDone?.();
     }
+  }
+
+  private speakFallbackAndWait(
+    text: string,
+    lang: Language,
+    seq: number,
+    maxWaitMs: number
+  ): Promise<void> {
+    if (!this.speechSynth || seq !== this.playSeq) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      const timer = window.setTimeout(() => done(), maxWaitMs);
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        if (this.activeWaitCancel === done) {
+          this.activeWaitCancel = null;
+        }
+        resolve();
+      };
+      this.activeWaitCancel = done;
+      this.speakFallback(text, lang, done);
+    });
   }
 
   playSfx(kind: SfxKind): void {

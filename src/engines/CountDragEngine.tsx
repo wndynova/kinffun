@@ -6,6 +6,7 @@ import { PlayChrome } from '../components/PlayChrome';
 import { AssetArtwork } from '../components/AssetArtwork';
 import { CheckIcon, StarIcon } from '../components/HudIcons';
 import { usePointerDrag } from './usePointerDrag';
+import { scheduleAdvanceAfterPraise } from './scheduleAdvanceAfterPraise';
 
 export interface CountDragEngineProps {
   title: string;
@@ -256,7 +257,7 @@ export function CountDragEngine({
   const [isHoveringBowl, setIsHoveringBowl] = useState(false);
   const [feedback, setFeedback] = useState('');
 
-  const advanceTimerRef = useRef<number | null>(null);
+  const cancelAdvanceRef = useRef<(() => void) | null>(null);
   const munchTimerRef = useRef<number | null>(null);
 
   const round = rounds[roundIdx];
@@ -274,7 +275,7 @@ export function CountDragEngine({
 
   useEffect(() => {
     return () => {
-      if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
+      cancelAdvanceRef.current?.();
       if (munchTimerRef.current !== null) window.clearTimeout(munchTimerRef.current);
       audio.stop();
     };
@@ -347,15 +348,14 @@ export function CountDragEngine({
       setSparkleTick((t) => t + 1);
       setFeedback(gCopy.countSuccess(round.targetTotal, round.itemLabel));
       audio.playSfx('correct');
-      void audio.play('praise.great_job');
-
-      advanceTimerRef.current = window.setTimeout(() => {
+      cancelAdvanceRef.current?.();
+      cancelAdvanceRef.current = scheduleAdvanceAfterPraise(audio, () => {
         if (roundIdx + 1 >= rounds.length) {
           onComplete(rounds.length);
         } else {
           setRoundIdx((i) => i + 1);
         }
-      }, 3600);
+      });
     } else {
       const nextWrong = wrongChecks + 1;
       setWrongChecks(nextWrong);

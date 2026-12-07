@@ -29,6 +29,10 @@ export const UI_COPY: Record<
     lockedActivityHint: (step: number) => string;
     nextStep: string;
     stickerUnlocked: string;
+    islandCompleteBadge: string;
+    islandCompleteNote: (islandName: string) => string;
+    stageCompleteBadge: (stage: string) => string;
+    stageCompleteNote: (childName: string, stage: string) => string;
     starsShowcaseTitle: string;
     stickersShowcaseTitle: string;
     starsTab: string;
@@ -103,6 +107,12 @@ export const UI_COPY: Record<
     lockedActivityHint: (step) => `Finish Step ${step} first`,
     nextStep: 'Continue to Next Step',
     stickerUnlocked: 'Sticker Unlocked!',
+    islandCompleteBadge: 'Island Complete!',
+    islandCompleteNote: (islandName) =>
+      `Amazing! You cleared ${islandName} and unlocked the next island!`,
+    stageCompleteBadge: (stage) => `Cambridge ${stage} Champion!`,
+    stageCompleteNote: (childName, stage) =>
+      `Bravo ${childName}! You completed all 3 islands in ${stage}!`,
     starsShowcaseTitle: 'Golden Stars',
     stickersShowcaseTitle: 'Sticker Achievements',
     starsTab: 'Stars',
@@ -183,6 +193,12 @@ export const UI_COPY: Record<
     lockedActivityHint: (step) => `Selesaikan Langkah ${step} dulu`,
     nextStep: 'Lanjut ke Langkah Berikutnya',
     stickerUnlocked: 'Yeay! Dapat Stiker Baru!',
+    islandCompleteBadge: 'Pulau Tamat!',
+    islandCompleteNote: (islandName) =>
+      `Keren! Kamu menamatkan ${islandName} dan membuka pulau berikutnya!`,
+    stageCompleteBadge: (stage) => `Juara Cambridge ${stage}!`,
+    stageCompleteNote: (childName, stage) =>
+      `Hebat sekali ${childName}! Kamu menamatkan semua 3 pulau di tahap ${stage}!`,
     starsShowcaseTitle: 'Bintang Emas',
     stickersShowcaseTitle: 'Koleksi Achievement',
     starsTab: 'Bintang',

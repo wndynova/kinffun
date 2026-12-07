@@ -177,4 +177,41 @@ describe('AudioManager & VoiceStudio Manifest', () => {
     mgr.playSfx('correct');
     expect(sfxHandler).toHaveBeenCalledWith('correct');
   });
+
+  it('playUntilEnded waits for audio onended and resolves cleanly on stop() or maxWaitMs', async () => {
+    vi.useFakeTimers();
+    const { factory, created } = createMockAudio(false);
+    const mgr = new AudioManager({ audioFactory: factory, speechSynth: null });
+
+    let resolved = false;
+    const promise = mgr.playUntilEnded('praise.great_job', 4500).then(() => {
+      resolved = true;
+    });
+
+    await Promise.resolve();
+    expect(created).toHaveLength(1);
+    expect(resolved).toBe(false);
+
+    // Still playing at 2000ms until onended fires
+    vi.advanceTimersByTime(2000);
+    await Promise.resolve();
+    expect(resolved).toBe(false);
+
+    // Firing onended resolves immediately
+    created[0].onended?.(new Event('ended'));
+    await promise;
+    expect(resolved).toBe(true);
+
+    // Safety cap resolves if onended never fires
+    let stalledResolved = false;
+    const stalledPromise = mgr.playUntilEnded('praise.great_job', 4500).then(() => {
+      stalledResolved = true;
+    });
+    await Promise.resolve();
+    vi.advanceTimersByTime(4500);
+    await stalledPromise;
+    expect(stalledResolved).toBe(true);
+
+    vi.useRealTimers();
+  });
 });

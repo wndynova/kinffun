@@ -206,6 +206,13 @@ body {
   50% { transform: scale(1.16); opacity: 0.85; }
 }
 
+@keyframes confettiFall {
+  0% { transform: translateY(-24px) rotate(0deg) scale(0.85); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 0.95; }
+  100% { transform: translateY(105vh) rotate(520deg) scale(1); opacity: 0; }
+}
+
 .anim-float { animation: floatPin 3s ease-in-out infinite; }
 .anim-halo { animation: activeHalo 1.6s ease-in-out infinite; }
 .anim-march { animation: dashMarch 1.4s linear infinite; }
@@ -224,9 +231,10 @@ body {
 .anim-hop { animation: bridgeHop 0.75s ease-in-out infinite; }
 .anim-rain { animation: rainFall 1.15s linear infinite; }
 .anim-breathe { animation: calmBreathe 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-confetti { animation: confettiFall var(--dur, 2.8s) cubic-bezier(.22,.61,.36,1) var(--delay, 0s) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-float, .anim-halo, .anim-march, .anim-wobble, .anim-hint, .anim-pop, .anim-bubble, .anim-squish, .anim-sparkle, .anim-cloud, .anim-munch, .anim-ear, .anim-wave, .anim-twinkle, .anim-ripple, .anim-hop, .anim-rain, .anim-breathe {
+  .anim-float, .anim-halo, .anim-march, .anim-wobble, .anim-hint, .anim-pop, .anim-bubble, .anim-squish, .anim-sparkle, .anim-cloud, .anim-munch, .anim-ear, .anim-wave, .anim-twinkle, .anim-ripple, .anim-hop, .anim-rain, .anim-breathe, .anim-confetti {
     animation: none !important;
   }
 }

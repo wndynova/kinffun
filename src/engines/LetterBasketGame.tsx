@@ -6,6 +6,7 @@ import { PlayChrome } from '../components/PlayChrome';
 import { AssetArtwork } from '../components/AssetArtwork';
 import { StarIcon } from '../components/HudIcons';
 import { usePointerDrag } from './usePointerDrag';
+import { scheduleAdvanceAfterPraise } from './scheduleAdvanceAfterPraise';
 
 export interface LetterBasketGameProps {
   title: string;
@@ -226,7 +227,7 @@ export function LetterBasketGame({
   const [sparkleByZone, setSparkleByZone] = useState<Record<string, number>>({});
   const [hoveredZoneId, setHoveredZoneId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
-  const advanceTimerRef = useRef<number | null>(null);
+  const cancelAdvanceRef = useRef<(() => void) | null>(null);
 
   const round = rounds[roundIdx];
 
@@ -251,14 +252,14 @@ export function LetterBasketGame({
         const allPlaced = requiredItems.every((i) => Boolean(nextPlaced[i.id]));
         if (allPlaced) {
           setRoundSolved(true);
-          void audio.play('praise.great_job');
-          advanceTimerRef.current = window.setTimeout(() => {
+          cancelAdvanceRef.current?.();
+          cancelAdvanceRef.current = scheduleAdvanceAfterPraise(audio, () => {
             if (roundIdx + 1 >= rounds.length) {
               onComplete(rounds.length);
             } else {
               setRoundIdx((r) => r + 1);
             }
-          }, 3600);
+          });
         }
       } else {
         const nextMisses = misses + 1;
@@ -325,7 +326,7 @@ export function LetterBasketGame({
 
   useEffect(() => {
     return () => {
-      if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
+      cancelAdvanceRef.current?.();
       audio.stop();
     };
   }, [audio]);

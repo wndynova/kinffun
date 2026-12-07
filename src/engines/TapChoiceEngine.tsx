@@ -6,6 +6,7 @@ import { PlayChrome } from '../components/PlayChrome';
 import { AssetArtwork } from '../components/AssetArtwork';
 import { StorySceneIllustration } from '../components/StorySceneIllustration';
 import { StarIcon } from '../components/HudIcons';
+import { scheduleAdvanceAfterPraise } from './scheduleAdvanceAfterPraise';
 
 export interface TapChoiceEngineProps {
   title: string;
@@ -43,7 +44,7 @@ export function TapChoiceEngine({
   const [wobbleId, setWobbleId] = useState<string | null>(null);
   const [solvedId, setSolvedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
-  const advanceTimerRef = useRef<number | null>(null);
+  const cancelAdvanceRef = useRef<(() => void) | null>(null);
 
   const round = rounds[roundIdx];
 
@@ -58,7 +59,7 @@ export function TapChoiceEngine({
 
   useEffect(() => {
     return () => {
-      if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
+      cancelAdvanceRef.current?.();
       audio.stop();
     };
   }, [audio]);
@@ -72,15 +73,14 @@ export function TapChoiceEngine({
       setSolvedId(optionId);
       setFeedback(gCopy.wellDone);
       audio.playSfx('correct');
-      void audio.play('praise.great_job');
-
-      advanceTimerRef.current = window.setTimeout(() => {
+      cancelAdvanceRef.current?.();
+      cancelAdvanceRef.current = scheduleAdvanceAfterPraise(audio, () => {
         if (roundIdx + 1 >= rounds.length) {
           onComplete(rounds.length);
         } else {
           setRoundIdx((i) => i + 1);
         }
-      }, 3600);
+      });
     } else {
       const nextMisses = misses + 1;
       setMisses(nextMisses);

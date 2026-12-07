@@ -25,7 +25,7 @@ import {
   isIslandCompleted,
   isIslandUnlocked,
 } from './curriculum';
-import { UI_COPY, localizeActivity, localizeRound } from './i18n/translations';
+import { UI_COPY, localizeActivity, localizeIsland, localizeRound } from './i18n/translations';
 import { ACTIVITY_REGISTRY } from './engines/registry';
 import { TapToPlayGate } from './components/TapToPlayGate';
 import { IslandMap } from './components/IslandMap';
@@ -203,12 +203,22 @@ export function App() {
     });
   } else if (screen.view === 'reward') {
     const meta = ACTIVITIES[screen.activityId];
+    const rawIsland = ISLANDS.find((i) => i.id === meta.islandId) ?? ISLANDS[0];
+    const localizedIsland = localizeIsland(rawIsland, language);
     const islandDone = isIslandCompleted(meta.islandId, profile.completedActivities);
+    const allIslandsDone = ISLANDS.every((isl) =>
+      isIslandCompleted(isl.id, profile.completedActivities)
+    );
+    const milestone = allIslandsDone ? 'stage' : islandDone ? 'island' : 'activity';
     content = (
       <RewardCelebration
         activity={meta}
         starsEarned={screen.starsEarned}
         language={language}
+        milestone={milestone}
+        islandName={localizedIsland.name}
+        stage={profile.stage}
+        childName={profile.name}
         continueLabel={islandDone ? UI_COPY[language].backToMap : UI_COPY[language].nextStep}
         onContinue={() => {
           audio.stop();
