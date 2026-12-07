@@ -96,7 +96,7 @@ export function PatternEngine({
           } else {
             setRoundIdx((i) => i + 1);
           }
-        }, 1050);
+        }, 3600);
       } else {
         const nextMisses = misses + 1;
         setMisses(nextMisses);

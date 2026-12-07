@@ -128,13 +128,20 @@ describe('TapChoiceEngine', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /apple/i }));
     expect(audio.playSfx).toHaveBeenCalledWith('correct');
+    expect(audio.play).toHaveBeenCalledWith('praise.great_job');
+    // Praise audio (~3.5s) must not be cut off early at 1s
     act(() => {
-      vi.advanceTimersByTime(900);
+      vi.advanceTimersByTime(1000);
+    });
+    expect(audio.play).not.toHaveBeenCalledWith('phonics.b.prompt');
+
+    act(() => {
+      vi.advanceTimersByTime(2650);
     });
 
     fireEvent.click(screen.getByRole('button', { name: /ball/i }));
     act(() => {
-      vi.advanceTimersByTime(900);
+      vi.advanceTimersByTime(3650);
     });
 
     expect(onComplete).toHaveBeenCalledWith(SAMPLE_ROUNDS.length);

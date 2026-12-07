@@ -355,7 +355,7 @@ export function CountDragEngine({
         } else {
           setRoundIdx((i) => i + 1);
         }
-      }, 900);
+      }, 3600);
     } else {
       const nextWrong = wrongChecks + 1;
       setWrongChecks(nextWrong);

@@ -61,7 +61,7 @@ describe('DragSortEngine', () => {
     fireEvent.click(screen.getByRole('button', { name: /fish/i }));
     fireEvent.click(screen.getByTestId('drop-zone-water'));
 
-    // Tap distractor Ball and drop zone during the 850ms post-win delay
+    // Tap distractor Ball and drop zone during the 3600ms post-win delay
     fireEvent.click(screen.getByRole('button', { name: /ball/i }));
     fireEvent.click(screen.getByTestId('drop-zone-land'));
 
@@ -69,7 +69,7 @@ describe('DragSortEngine', () => {
 
     // Advance into round 2 — Ball must NOT be pre-selected
     act(() => {
-      vi.advanceTimersByTime(900);
+      vi.advanceTimersByTime(3650);
     });
     const ballRound2 = screen.getByRole('button', { name: /ball/i });
     expect(ballRound2.className).not.toContain('ring-4');
@@ -129,7 +129,7 @@ describe('DragSortEngine', () => {
     fireEvent.click(screen.getByRole('button', { name: /fish/i }));
     fireEvent.click(screen.getByTestId('drop-zone-water'));
 
-    vi.advanceTimersByTime(900);
+    vi.advanceTimersByTime(3650);
     expect(onComplete).toHaveBeenCalledWith(1);
     vi.useRealTimers();
   });

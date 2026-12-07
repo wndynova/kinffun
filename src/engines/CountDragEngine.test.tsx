@@ -83,7 +83,7 @@ describe('CountDragEngine', () => {
     vi.useFakeTimers();
     fireEvent.click(checkBtn);
     expect(audio.playSfx).toHaveBeenCalledWith('correct');
-    vi.advanceTimersByTime(900);
+    vi.advanceTimersByTime(3650);
     expect(onComplete).toHaveBeenCalledWith(1);
     vi.useRealTimers();
   });
@@ -173,7 +173,7 @@ describe('CountDragEngine', () => {
 
     vi.useFakeTimers();
     fireEvent.click(screen.getByRole('button', { name: /check/i }));
-    vi.advanceTimersByTime(900);
+    vi.advanceTimersByTime(3650);
     expect(onComplete).toHaveBeenCalledWith(1);
     vi.useRealTimers();
   });

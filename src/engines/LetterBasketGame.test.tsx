@@ -90,7 +90,7 @@ describe('LetterBasketGame', () => {
     expect(audio.playSfx).not.toHaveBeenCalledWith('wobble');
 
     act(() => {
-      vi.advanceTimersByTime(950);
+      vi.advanceTimersByTime(3650);
     });
 
     // Round 2: Catch Sun into basket s
@@ -98,7 +98,7 @@ describe('LetterBasketGame', () => {
     fireEvent.click(screen.getByTestId('drop-zone-s'));
 
     act(() => {
-      vi.advanceTimersByTime(950);
+      vi.advanceTimersByTime(3650);
     });
 
     expect(onComplete).toHaveBeenCalledWith(2);

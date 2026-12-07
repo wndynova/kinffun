@@ -76,7 +76,7 @@ describe('PatternEngine', () => {
     fireEvent.click(screen.getByRole('button', { name: /^moon$/i }));
     expect(walker).toHaveAttribute('data-crossing', 'true');
 
-    vi.advanceTimersByTime(1100);
+    vi.advanceTimersByTime(3650);
     expect(onComplete).toHaveBeenCalledWith(1);
     vi.useRealTimers();
   });

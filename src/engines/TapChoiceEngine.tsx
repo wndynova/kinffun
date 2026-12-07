@@ -79,7 +79,7 @@ export function TapChoiceEngine({
         } else {
           setRoundIdx((i) => i + 1);
         }
-      }, 850);
+      }, 3600);
     } else {
       const nextMisses = misses + 1;
       setMisses(nextMisses);

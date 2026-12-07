@@ -258,7 +258,7 @@ export function LetterBasketGame({
             } else {
               setRoundIdx((r) => r + 1);
             }
-          }, 900);
+          }, 3600);
         }
       } else {
         const nextMisses = misses + 1;

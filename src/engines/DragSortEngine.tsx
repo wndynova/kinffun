@@ -225,7 +225,7 @@ export function DragSortEngine({
             } else {
               setRoundIdx((r) => r + 1);
             }
-          }, 850);
+          }, 3600);
         }
       } else {
         const nextMisses = misses + 1;
