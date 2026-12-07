@@ -14,12 +14,11 @@ interface TapToPlayGateProps {
 
 const AVATAR_CHOICES: Array<{ id: AvatarId; labelEn: string; labelId: string; ringBg: string }> = [
   { id: 'explorer_avatar', labelEn: 'Boy Explorer', labelId: 'Anak Laki-laki', ringBg: '#FEF3C7' },
-  { id: 'avatar_girl', labelEn: 'Girl Explorer', labelId: 'Anak Perempuan', ringBg: '#FCE7F3' },
-  { id: 'avatar_bunny', labelEn: 'Bunny', labelId: 'Kelinci', ringBg: '#FFE4E6' },
-  { id: 'avatar_elephant', labelEn: 'Elephant', labelId: 'Gajah', ringBg: '#DBEAFE' },
-  { id: 'dog', labelEn: 'Puppy', labelId: 'Anjing', ringBg: '#FFEDD5' },
-  { id: 'cat', labelEn: 'Kitty', labelId: 'Kucing', ringBg: '#EDE9FE' },
-  { id: 'star', labelEn: 'Star', labelId: 'Bintang', ringBg: '#FEF9C3' },
+  { id: 'avatar_girl', labelEn: 'Girl Explorer', labelId: 'Anak Perempuan', ringBg: '#FFF1D6' },
+  { id: 'avatar_bunny', labelEn: 'Bunny', labelId: 'Kelinci', ringBg: '#DCFCE7' },
+  { id: 'avatar_cat', labelEn: 'Kitty', labelId: 'Kucing', ringBg: '#FFEDD5' },
+  { id: 'avatar_owl', labelEn: 'Owl', labelId: 'Burung Hantu', ringBg: '#EDE9FE' },
+  { id: 'avatar_chick', labelEn: 'Chick', labelId: 'Anak Ayam', ringBg: '#FEF9C3' },
 ];
 
 export function TapToPlayGate({

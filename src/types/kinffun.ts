@@ -22,17 +22,18 @@ export type AvatarId =
   | 'explorer_avatar'
   | 'avatar_girl'
   | 'avatar_bunny'
-  | 'avatar_elephant'
-  | 'dog'
-  | 'cat'
-  | 'star';
+  | 'avatar_cat'
+  | 'avatar_owl'
+  | 'avatar_chick';
 
 export type AssetKey =
   | 'island_map'
   | 'explorer_avatar'
   | 'avatar_girl'
   | 'avatar_bunny'
-  | 'avatar_elephant'
+  | 'avatar_cat'
+  | 'avatar_owl'
+  | 'avatar_chick'
   | 'pin_phonics'
   | 'pin_math'
   | 'pin_wonder'

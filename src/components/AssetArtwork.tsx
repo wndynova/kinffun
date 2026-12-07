@@ -5,6 +5,11 @@ const BASE = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/');
 const JPG_ASSET_MAP: Partial<Record<AssetKey, string>> = {
   island_map: `${BASE}assets/island-map.jpg`,
   explorer_avatar: `${BASE}assets/explorer-avatar.jpg`,
+  avatar_girl: `${BASE}assets/avatar-girl.jpg`,
+  avatar_bunny: `${BASE}assets/avatar-bunny.jpg`,
+  avatar_cat: `${BASE}assets/avatar-cat.jpg`,
+  avatar_owl: `${BASE}assets/avatar-owl.jpg`,
+  avatar_chick: `${BASE}assets/avatar-chick.jpg`,
   pin_phonics: `${BASE}assets/pin-phonics.jpg`,
   pin_math: `${BASE}assets/pin-math.jpg`,
   pin_wonder: `${BASE}assets/pin-wonder.jpg`,
@@ -182,108 +187,6 @@ export function AssetArtwork({ assetKey, alt, className = 'w-full h-full object-
           <ellipse cx="40" cy="70" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.65" />
           <ellipse cx="80" cy="70" rx="6" ry="3.4" fill="#FDA4AF" opacity="0.65" />
           <path d="M51 75 Q60 82 69 75" fill="none" stroke="#5A2606" strokeWidth="3" strokeLinecap="round" />
-        </>
-      )}
-
-      {assetKey === 'avatar_girl' && (
-        <>
-          <defs>
-            <radialGradient id="avGirlBg" cx="50%" cy="38%" r="65%">
-              <stop offset="0%" stopColor="#FFF1F5" />
-              <stop offset="100%" stopColor="#FBCFE8" />
-            </radialGradient>
-            <radialGradient id="avGirlSkin" cx="42%" cy="34%" r="66%">
-              <stop offset="0%" stopColor="#FFE6CE" />
-              <stop offset="68%" stopColor="#F9C9A2" />
-              <stop offset="100%" stopColor="#E6A97E" />
-            </radialGradient>
-            <radialGradient id="avGirlHair" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#7C4A2D" />
-              <stop offset="100%" stopColor="#4A2814" />
-            </radialGradient>
-          </defs>
-          <rect width="120" height="120" rx="60" fill="url(#avGirlBg)" />
-          {/* Cute Explorer Shirt / Collar */}
-          <path d="M26 118 C30 92, 90 92, 94 118 Z" fill="#FB7185" />
-          <path d="M46 96 L60 108 L74 96" fill="none" stroke="#FFFDF7" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          {/* Twin Pigtails + Bright Coral Ribbons */}
-          <circle cx="22" cy="54" r="15" fill="url(#avGirlHair)" />
-          <circle cx="98" cy="54" r="15" fill="url(#avGirlHair)" />
-          <circle cx="31" cy="46" r="6" fill="#F43F5E" stroke="#FFFDF7" strokeWidth="2" />
-          <circle cx="89" cy="46" r="6" fill="#F43F5E" stroke="#FFFDF7" strokeWidth="2" />
-          {/* Head & Soft Bangs */}
-          <circle cx="60" cy="60" r="33" fill="url(#avGirlSkin)" />
-          <path d="M26 56 Q34 22 60 22 Q86 22 94 56 Q80 37 60 39 Q40 37 26 56 Z" fill="url(#avGirlHair)" />
-          {/* Sunny Star Hair Clip */}
-          <circle cx="76" cy="34" r="5.5" fill="#FACC15" stroke="#FFFDF7" strokeWidth="1.8" />
-          {/* Expressive Sparkly Eyes */}
-          <circle cx="47" cy="61" r="5.2" fill="#2A180D" />
-          <circle cx="73" cy="61" r="5.2" fill="#2A180D" />
-          <circle cx="45.2" cy="59" r="2" fill="#FFFFFF" />
-          <circle cx="71.2" cy="59" r="2" fill="#FFFFFF" />
-          {/* Rosy Cheeks & Happy Smile */}
-          <ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#FB7185" opacity="0.5" />
-          <ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#FB7185" opacity="0.5" />
-          <path d="M50 74 Q60 84 70 74" fill="#FB7185" stroke="#3B2314" strokeWidth="2.6" strokeLinecap="round" />
-        </>
-      )}
-
-      {assetKey === 'avatar_bunny' && (
-        <>
-          <defs>
-            <radialGradient id="avBunnyBg" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stopColor="#FFE8F0" />
-              <stop offset="100%" stopColor="#FBCFE8" />
-            </radialGradient>
-            <radialGradient id="avBunnyFur" cx="42%" cy="32%" r="68%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="70%" stopColor="#FFF7EE" />
-              <stop offset="100%" stopColor="#E6D7C7" />
-            </radialGradient>
-          </defs>
-          <rect width="120" height="120" rx="60" fill="url(#avBunnyBg)" />
-          <ellipse cx="42" cy="34" rx="11" ry="26" fill="url(#avBunnyFur)" stroke="#C9B7A5" strokeWidth="2" transform="rotate(-12 42 34)" />
-          <ellipse cx="42" cy="36" rx="5.5" ry="17" fill="#FDA4AF" transform="rotate(-12 42 36)" />
-          <ellipse cx="78" cy="34" rx="11" ry="26" fill="url(#avBunnyFur)" stroke="#C9B7A5" strokeWidth="2" transform="rotate(12 78 34)" />
-          <ellipse cx="78" cy="36" rx="5.5" ry="17" fill="#FDA4AF" transform="rotate(12 78 36)" />
-          <ellipse cx="60" cy="74" rx="34" ry="30" fill="url(#avBunnyFur)" stroke="#C9B7A5" strokeWidth="2" />
-          <circle cx="46" cy="70" r="5" fill="#2A180D" />
-          <circle cx="74" cy="70" r="5" fill="#2A180D" />
-          <circle cx="44.3" cy="68" r="1.8" fill="#FFFFFF" />
-          <circle cx="72.3" cy="68" r="1.8" fill="#FFFFFF" />
-          <ellipse cx="36" cy="79" rx="6" ry="3.5" fill="#FB7185" opacity="0.45" />
-          <ellipse cx="84" cy="79" rx="6" ry="3.5" fill="#FB7185" opacity="0.45" />
-          <ellipse cx="60" cy="78" rx="4.5" ry="3.2" fill="#FB7185" />
-          <path d="M51 84 Q60 92 69 84" fill="none" stroke="#3B2314" strokeWidth="2.8" strokeLinecap="round" />
-        </>
-      )}
-
-      {assetKey === 'avatar_elephant' && (
-        <>
-          <defs>
-            <radialGradient id="avEleBg" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stopColor="#FFF7D1" />
-              <stop offset="100%" stopColor="#FDE68A" />
-            </radialGradient>
-            <radialGradient id="avEleSkin" cx="42%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#9ED0FF" />
-              <stop offset="55%" stopColor="#5DA9FF" />
-              <stop offset="100%" stopColor="#357CE0" />
-            </radialGradient>
-          </defs>
-          <rect width="120" height="120" rx="60" fill="url(#avEleBg)" />
-          <ellipse cx="26" cy="62" rx="20" ry="22" fill="url(#avEleSkin)" transform="rotate(-12 26 62)" />
-          <ellipse cx="27" cy="63" rx="12" ry="14" fill="#FFA3C8" transform="rotate(-12 27 63)" />
-          <ellipse cx="94" cy="62" rx="20" ry="22" fill="url(#avEleSkin)" transform="rotate(12 94 62)" />
-          <ellipse cx="93" cy="63" rx="12" ry="14" fill="#FFA3C8" transform="rotate(12 93 63)" />
-          <ellipse cx="60" cy="64" rx="32" ry="30" fill="url(#avEleSkin)" />
-          <circle cx="47" cy="60" r="5" fill="#1E293B" />
-          <circle cx="73" cy="60" r="5" fill="#1E293B" />
-          <circle cx="45.3" cy="58" r="1.8" fill="#FFFFFF" />
-          <circle cx="71.3" cy="58" r="1.8" fill="#FFFFFF" />
-          <ellipse cx="38" cy="70" rx="5.5" ry="3.2" fill="#FF8AB5" opacity="0.55" />
-          <ellipse cx="82" cy="70" rx="5.5" ry="3.2" fill="#FF8AB5" opacity="0.55" />
-          <path d="M55 68 C54 80, 60 88, 69 83 C72 81, 71 75, 66 75" fill="url(#avEleSkin)" stroke="#357CE0" strokeWidth="2" strokeLinecap="round" />
         </>
       )}
     </svg>

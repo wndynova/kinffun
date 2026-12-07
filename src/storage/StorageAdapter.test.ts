@@ -131,13 +131,13 @@ describe('LocalStorageAdapter (kinffun.v1)', () => {
 
     store = updateProfileIdentity(store, {
       name: '   Kino Bintang   ',
-      avatarId: 'avatar_elephant',
+      avatarId: 'avatar_girl',
     });
     adapter.save(store);
 
     const reloaded = adapter.load();
     expect(reloaded.profiles[0].name).toBe('Kino Bintang');
-    expect(reloaded.profiles[0].avatarId).toBe('avatar_elephant');
+    expect(reloaded.profiles[0].avatarId).toBe('avatar_girl');
 
     // Empty name falls back cleanly and invalid avatarId is sanitized on load
     const emptyName = updateProfileIdentity(reloaded, { name: '   ' });
