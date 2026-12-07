@@ -32,6 +32,7 @@ import { IslandMap } from './components/IslandMap';
 import { IslandPicker } from './components/IslandPicker';
 import { RewardCelebration } from './components/RewardCelebration';
 import { ParentDrawer } from './components/ParentDrawer';
+import { BadgeShowcaseModal, type ShowcaseTab } from './components/BadgeShowcaseModal';
 
 type ScreenState =
   | { view: 'gate' }
@@ -47,6 +48,7 @@ export function App() {
   const [store, setStore] = useState<KinffunStore>(() => storage.load());
   const [screen, setScreen] = useState<ScreenState>({ view: 'gate' });
   const [parentOpen, setParentOpen] = useState(false);
+  const [showcaseTab, setShowcaseTab] = useState<ShowcaseTab | null>(null);
 
   const profile = getActiveProfile(store);
   const language = store.settings.language;
@@ -147,6 +149,10 @@ export function App() {
         language={language}
         onSelectIsland={handleSelectIsland}
         onLockedTap={() => audio.playSfx('wobble')}
+        onOpenShowcase={(tab) => {
+          audio.playSfx('pop');
+          setShowcaseTab(tab);
+        }}
         onPlayWelcome={() => void audio.play('hub.welcome')}
         onEditProfile={() => {
           audio.stop();
@@ -212,6 +218,15 @@ export function App() {
   return (
     <>
       {content}
+      {showcaseTab && (
+        <BadgeShowcaseModal
+          initialTab={showcaseTab}
+          profile={profile}
+          language={language}
+          onClose={() => setShowcaseTab(null)}
+          onTabChange={() => audio.playSfx('pop')}
+        />
+      )}
       {parentOpen && (
         <ParentDrawer
           profile={profile}

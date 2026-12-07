@@ -110,4 +110,20 @@ describe('Kinffun App Shell Integration', () => {
     fireEvent.click(step2Card);
     expect(screen.queryByRole('button', { name: /replay voice/i })).not.toBeInTheDocument();
   });
+
+  it('opens Stars and Achievement showcases from Island Map floating badges', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /tap to play/i }));
+
+    // Open Stars showcase
+    fireEvent.click(screen.getByTestId('map-stars-btn'));
+    expect(screen.getByRole('dialog', { name: /golden stars/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /close/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    // Open Sticker Achievements showcase
+    fireEvent.click(screen.getByTestId('map-trophies-btn'));
+    expect(screen.getByRole('dialog', { name: /sticker achievements/i })).toBeInTheDocument();
+    expect(screen.getByTestId('sticker-item-sound_safari')).toHaveAttribute('data-unlocked', 'false');
+  });
 });

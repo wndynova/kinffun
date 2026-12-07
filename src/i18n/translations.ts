@@ -29,6 +29,14 @@ export const UI_COPY: Record<
     lockedActivityHint: (step: number) => string;
     nextStep: string;
     stickerUnlocked: string;
+    starsShowcaseTitle: string;
+    stickersShowcaseTitle: string;
+    starsTab: string;
+    stickersTab: string;
+    activitiesDoneLabel: (done: number, total: number) => string;
+    stickersProgressLabel: (done: number, total: number) => string;
+    stickerLockedHint: (activityTitle: string) => string;
+    closeLabel: string;
     rewardSummary: (title: string, stars: number) => string;
     backToMap: string;
     parentTitle: string;
@@ -92,6 +100,14 @@ export const UI_COPY: Record<
     lockedActivityHint: (step) => `Finish Step ${step} first`,
     nextStep: 'Continue to Next Step',
     stickerUnlocked: 'Sticker Unlocked!',
+    starsShowcaseTitle: 'Golden Stars',
+    stickersShowcaseTitle: 'Sticker Achievements',
+    starsTab: 'Stars',
+    stickersTab: 'Achievements',
+    activitiesDoneLabel: (done, total) => `${done}/${total} games finished`,
+    stickersProgressLabel: (done, total) => `${done} of ${total} stickers collected`,
+    stickerLockedHint: (activityTitle) => `Finish ${activityTitle}`,
+    closeLabel: 'Close',
     rewardSummary: (title, stars) =>
       `You finished ${title} and earned ${stars} golden stars!`,
     backToMap: 'Back to Island Map',
@@ -161,6 +177,14 @@ export const UI_COPY: Record<
     lockedActivityHint: (step) => `Selesaikan Langkah ${step} dulu`,
     nextStep: 'Lanjut ke Langkah Berikutnya',
     stickerUnlocked: 'Yeay! Dapat Stiker Baru!',
+    starsShowcaseTitle: 'Bintang Emas',
+    stickersShowcaseTitle: 'Koleksi Achievement',
+    starsTab: 'Bintang',
+    stickersTab: 'Achievement',
+    activitiesDoneLabel: (done, total) => `${done}/${total} game selesai`,
+    stickersProgressLabel: (done, total) => `${done} dari ${total} stiker terkumpul`,
+    stickerLockedHint: (activityTitle) => `Selesaikan ${activityTitle}`,
+    closeLabel: 'Tutup',
     rewardSummary: (title, stars) =>
       `Kamu sudah menamatkan ${title} dan dapat ${stars} bintang emas!`,
     backToMap: 'Kembali ke Peta Pulau',

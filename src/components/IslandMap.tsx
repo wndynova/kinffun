@@ -11,6 +11,7 @@ interface IslandMapProps {
   language: Language;
   onSelectIsland: (islandId: IslandId) => void;
   onLockedTap?: () => void;
+  onOpenShowcase?: (tab: 'stars' | 'stickers') => void;
   onPlayWelcome: () => void;
   onOpenParent: () => void;
   onEditProfile?: () => void;
@@ -32,6 +33,7 @@ export function IslandMap({
   language,
   onSelectIsland,
   onLockedTap,
+  onOpenShowcase,
   onPlayWelcome,
   onOpenParent,
   onEditProfile,
@@ -335,16 +337,28 @@ export function IslandMap({
           );
         })}
 
-        {/* Left Floating Golden Badges */}
+        {/* Left Floating Golden Interactive Badges */}
         <div className="absolute left-3.5 bottom-24 z-20 flex flex-col gap-2.5">
-          <div className="gold-pill w-14 h-14 px-2 py-1.5 rounded-full flex flex-col items-center justify-center leading-none">
+          <button
+            type="button"
+            data-testid="map-stars-btn"
+            aria-label={copy.starsShowcaseTitle}
+            onClick={() => onOpenShowcase?.('stars')}
+            className="gold-pill w-14 h-14 px-2 py-1.5 rounded-full flex flex-col items-center justify-center leading-none cursor-pointer transition hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
             <StarIcon filled className="w-5 h-5" />
             <span className="text-[11px] font-extrabold mt-0.5">{totalStars}</span>
-          </div>
-          <div className="gold-pill w-14 h-14 px-2 py-1.5 rounded-full flex flex-col items-center justify-center leading-none">
+          </button>
+          <button
+            type="button"
+            data-testid="map-trophies-btn"
+            aria-label={copy.stickersShowcaseTitle}
+            onClick={() => onOpenShowcase?.('stickers')}
+            className="gold-pill w-14 h-14 px-2 py-1.5 rounded-full flex flex-col items-center justify-center leading-none cursor-pointer transition hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          >
             <TrophyIcon className="w-5 h-5" />
             <span className="text-[11px] font-extrabold mt-0.5">{profile.stickers.length}</span>
-          </div>
+          </button>
         </div>
 
         {/* Floating Golden-Wood Bottom Navigation Dock */}
