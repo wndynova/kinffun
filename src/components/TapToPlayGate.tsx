@@ -13,8 +13,9 @@ interface TapToPlayGateProps {
 }
 
 const AVATAR_CHOICES: Array<{ id: AvatarId; labelEn: string; labelId: string; ringBg: string }> = [
-  { id: 'explorer_avatar', labelEn: 'Explorer', labelId: 'Penjelajah', ringBg: '#FEF3C7' },
-  { id: 'avatar_bunny', labelEn: 'Bunny', labelId: 'Kelinci', ringBg: '#FCE7F3' },
+  { id: 'explorer_avatar', labelEn: 'Boy Explorer', labelId: 'Anak Laki-laki', ringBg: '#FEF3C7' },
+  { id: 'avatar_girl', labelEn: 'Girl Explorer', labelId: 'Anak Perempuan', ringBg: '#FCE7F3' },
+  { id: 'avatar_bunny', labelEn: 'Bunny', labelId: 'Kelinci', ringBg: '#FFE4E6' },
   { id: 'avatar_elephant', labelEn: 'Elephant', labelId: 'Gajah', ringBg: '#DBEAFE' },
   { id: 'dog', labelEn: 'Puppy', labelId: 'Anjing', ringBg: '#FFEDD5' },
   { id: 'cat', labelEn: 'Kitty', labelId: 'Kucing', ringBg: '#EDE9FE' },
@@ -131,12 +132,12 @@ export function TapToPlayGate({
           />
         </div>
 
-        {/* 6 Playful Avatar Picker Buttons */}
+        {/* 7 Playful Avatar Picker Buttons (Boy, Girl, & Animal Buddies) */}
         <div className="w-full text-left space-y-1.5">
           <div className="text-xs font-extrabold uppercase tracking-wide text-[#8D430C] pl-2">
             {copy.gateAvatarLabel}
           </div>
-          <div className="grid grid-cols-6 gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {AVATAR_CHOICES.map((choice) => {
               const selected = avatarId === choice.id;
               const label = language === 'id' ? choice.labelId : choice.labelEn;
@@ -149,10 +150,10 @@ export function TapToPlayGate({
                   aria-pressed={selected}
                   onClick={() => onUpdateProfile({ avatarId: choice.id })}
                   style={{ background: choice.ringBg }}
-                  className={`aspect-square min-h-[48px] rounded-full p-1 transition-all duration-150 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
+                  className={`w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full p-1 transition-all duration-150 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 ${
                     selected
                       ? 'ring-[3.5px] ring-[#4A3AFF] scale-110 shadow-md'
-                      : 'opacity-80 hover:opacity-100 hover:scale-105'
+                      : 'opacity-85 hover:opacity-100 hover:scale-105'
                   }`}
                 >
                   <AssetArtwork

@@ -20,6 +20,7 @@ export type Language = 'en' | 'id';
 
 export type AvatarId =
   | 'explorer_avatar'
+  | 'avatar_girl'
   | 'avatar_bunny'
   | 'avatar_elephant'
   | 'dog'
@@ -29,6 +30,7 @@ export type AvatarId =
 export type AssetKey =
   | 'island_map'
   | 'explorer_avatar'
+  | 'avatar_girl'
   | 'avatar_bunny'
   | 'avatar_elephant'
   | 'pin_phonics'

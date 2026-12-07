@@ -12,6 +12,7 @@ export const STORAGE_KEY = 'kinffun.v1';
 
 export const AVATAR_IDS: AvatarId[] = [
   'explorer_avatar',
+  'avatar_girl',
   'avatar_bunny',
   'avatar_elephant',
   'dog',

@@ -185,6 +185,49 @@ export function AssetArtwork({ assetKey, alt, className = 'w-full h-full object-
         </>
       )}
 
+      {assetKey === 'avatar_girl' && (
+        <>
+          <defs>
+            <radialGradient id="avGirlBg" cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stopColor="#FFF1F5" />
+              <stop offset="100%" stopColor="#FBCFE8" />
+            </radialGradient>
+            <radialGradient id="avGirlSkin" cx="42%" cy="34%" r="66%">
+              <stop offset="0%" stopColor="#FFE6CE" />
+              <stop offset="68%" stopColor="#F9C9A2" />
+              <stop offset="100%" stopColor="#E6A97E" />
+            </radialGradient>
+            <radialGradient id="avGirlHair" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#7C4A2D" />
+              <stop offset="100%" stopColor="#4A2814" />
+            </radialGradient>
+          </defs>
+          <rect width="120" height="120" rx="60" fill="url(#avGirlBg)" />
+          {/* Cute Explorer Shirt / Collar */}
+          <path d="M26 118 C30 92, 90 92, 94 118 Z" fill="#FB7185" />
+          <path d="M46 96 L60 108 L74 96" fill="none" stroke="#FFFDF7" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Twin Pigtails + Bright Coral Ribbons */}
+          <circle cx="22" cy="54" r="15" fill="url(#avGirlHair)" />
+          <circle cx="98" cy="54" r="15" fill="url(#avGirlHair)" />
+          <circle cx="31" cy="46" r="6" fill="#F43F5E" stroke="#FFFDF7" strokeWidth="2" />
+          <circle cx="89" cy="46" r="6" fill="#F43F5E" stroke="#FFFDF7" strokeWidth="2" />
+          {/* Head & Soft Bangs */}
+          <circle cx="60" cy="60" r="33" fill="url(#avGirlSkin)" />
+          <path d="M26 56 Q34 22 60 22 Q86 22 94 56 Q80 37 60 39 Q40 37 26 56 Z" fill="url(#avGirlHair)" />
+          {/* Sunny Star Hair Clip */}
+          <circle cx="76" cy="34" r="5.5" fill="#FACC15" stroke="#FFFDF7" strokeWidth="1.8" />
+          {/* Expressive Sparkly Eyes */}
+          <circle cx="47" cy="61" r="5.2" fill="#2A180D" />
+          <circle cx="73" cy="61" r="5.2" fill="#2A180D" />
+          <circle cx="45.2" cy="59" r="2" fill="#FFFFFF" />
+          <circle cx="71.2" cy="59" r="2" fill="#FFFFFF" />
+          {/* Rosy Cheeks & Happy Smile */}
+          <ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#FB7185" opacity="0.5" />
+          <ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#FB7185" opacity="0.5" />
+          <path d="M50 74 Q60 84 70 74" fill="#FB7185" stroke="#3B2314" strokeWidth="2.6" strokeLinecap="round" />
+        </>
+      )}
+
       {assetKey === 'avatar_bunny' && (
         <>
           <defs>

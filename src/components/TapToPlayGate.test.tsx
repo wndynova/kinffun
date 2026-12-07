@@ -25,7 +25,10 @@ describe('TapToPlayGate profile customization', () => {
     expect(onUpdateProfile).toHaveBeenCalledWith({ name: 'Kino' });
 
     const avatarButtons = screen.getAllByTestId(/^avatar-choice-/);
-    expect(avatarButtons).toHaveLength(6);
+    expect(avatarButtons).toHaveLength(7);
+
+    fireEvent.click(screen.getByTestId('avatar-choice-avatar_girl'));
+    expect(onUpdateProfile).toHaveBeenCalledWith({ avatarId: 'avatar_girl' });
 
     fireEvent.click(screen.getByTestId('avatar-choice-avatar_bunny'));
     expect(onUpdateProfile).toHaveBeenCalledWith({ avatarId: 'avatar_bunny' });
