@@ -283,7 +283,7 @@ export function PatternEngine({
           {round.options.map((opt, idx) => {
             const showHint = misses >= 2 && opt.isCorrect && !solvedTile;
             const isWobble = wobbleId === opt.id;
-            const candyClasses = ['candy-green', 'candy-amber', 'candy-purple'] as const;
+            const candyClasses = ['candy-pink', 'candy-blue', 'candy-purple'] as const;
             const candyClass = candyClasses[idx % candyClasses.length];
             return (
               <button

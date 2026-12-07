@@ -25,7 +25,8 @@ const SPARKLES = [
   { sx: '24px', sy: '-46px' },
 ];
 
-const CANDY_CYCLE = ['candy-pink', 'candy-blue', 'candy-green', 'candy-purple'] as const;
+// Reserve candy-green exclusively for the solved/correct state so unanswered choices are never ambiguous
+const CANDY_CYCLE = ['candy-pink', 'candy-blue', 'candy-purple', 'candy-orange'] as const;
 
 export function TapChoiceEngine({
   title,

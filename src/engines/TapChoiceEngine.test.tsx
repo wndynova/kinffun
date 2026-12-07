@@ -126,7 +126,17 @@ describe('TapChoiceEngine', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /apple/i }));
+    const appleBtn = screen.getByRole('button', { name: /apple/i });
+    const ballBtn = screen.getByRole('button', { name: /ball/i });
+    const catBtn = screen.getByRole('button', { name: /cat/i });
+
+    // None of the unanswered choice tiles should be candy-green
+    expect(appleBtn.className).not.toContain('candy-green');
+    expect(ballBtn.className).not.toContain('candy-green');
+    expect(catBtn.className).not.toContain('candy-green');
+
+    fireEvent.click(appleBtn);
+    expect(appleBtn.className).toContain('candy-green');
     expect(audio.playSfx).toHaveBeenCalledWith('correct');
     expect(audio.play).toHaveBeenCalledWith('praise.great_job');
     // Praise audio (~3.5s) must not be cut off early at 1s
