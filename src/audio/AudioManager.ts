@@ -131,6 +131,28 @@ export class AudioManager {
     }
   }
 
+  /**
+   * Plays a personalized greeting using the child's chosen name when customized,
+   * or plays the static pre-recorded `hub.welcome` MP3 when using the default name.
+   */
+  async playPersonalizedWelcome(childName: string): Promise<void> {
+    const cleanName = childName.trim();
+    const isDefaultName =
+      !cleanName || cleanName.toLowerCase() === 'little explorer';
+
+    if (isDefaultName || this.audioSource === 'voicestudio_only') {
+      return this.play('hub.welcome');
+    }
+
+    this.stop();
+    const lang = this.language;
+    const personalizedText =
+      lang === 'id'
+        ? `Hai, ${cleanName}! Yuk pilih pulau yang bersinar di peta buat mulai main!`
+        : `Hello, ${cleanName}! Tap a glowing island on the map to play!`;
+    this.speakFallback(personalizedText, lang);
+  }
+
   private speakFallback(text: string, lang: Language): void {
     if (!this.speechSynth) return;
     try {

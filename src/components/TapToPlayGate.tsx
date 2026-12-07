@@ -9,7 +9,7 @@ interface TapToPlayGateProps {
   avatarId: AvatarId;
   onChangeLanguage: (lang: Language) => void;
   onUpdateProfile: (patch: { name?: string; avatarId?: AvatarId }) => void;
-  onStart: () => void;
+  onStart: (finalName?: string) => void;
 }
 
 const AVATAR_CHOICES: Array<{ id: AvatarId; labelEn: string; labelId: string; ringBg: string }> = [
@@ -35,7 +35,7 @@ export function TapToPlayGate({
   const handleStart = () => {
     const trimmed = draftName.trim();
     onUpdateProfile({ name: trimmed });
-    onStart();
+    onStart(trimmed || 'Little Explorer');
   };
 
   return (

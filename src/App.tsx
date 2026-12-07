@@ -53,11 +53,11 @@ export function App() {
     storage.save(next);
   };
 
-  const handleUnlockStart = () => {
+  const handleUnlockStart = (finalName?: string) => {
     audio.unlock();
     audio.playSfx('pop');
     setScreen({ view: 'map' });
-    void audio.play('hub.welcome');
+    void audio.playPersonalizedWelcome(finalName ?? profile.name);
   };
 
   const handleSelectIsland = (islandId: IslandId) => {
@@ -131,7 +131,7 @@ export function App() {
         profile={profile}
         language={language}
         onSelectIsland={handleSelectIsland}
-        onPlayWelcome={() => void audio.play('hub.welcome')}
+        onPlayWelcome={() => void audio.playPersonalizedWelcome(profile.name)}
         onEditProfile={() => {
           audio.stop();
           audio.playSfx('pop');
