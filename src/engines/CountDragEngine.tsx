@@ -404,8 +404,10 @@ export function CountDragEngine({
       title={title}
       currentRound={roundIdx}
       totalRounds={rounds.length}
+      language={language}
       onBack={onBack}
       onReplayAudio={() => void audio.play(round.promptAudioKey)}
+      onReplaySlowAudio={() => void audio.play(round.promptAudioKey, { slow: true })}
       onHint={() => {
         setWrongChecks((w) => Math.max(w, 2));
         void audio.play(round.promptAudioKey);

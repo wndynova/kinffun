@@ -15,7 +15,7 @@ export const ISLANDS: IslandMeta[] = [
     mapPosition: { leftPct: 69, topPct: 69 },
     pathFraction: 0.25,
     introAudioKey: 'island.phonics_bay',
-    activities: ['sound_safari', 'letter_basket'],
+    activities: ['sound_safari', 'letter_basket', 'flashlight_finder'],
   },
   {
     id: 'number_meadow',
@@ -31,7 +31,7 @@ export const ISLANDS: IslandMeta[] = [
     mapPosition: { leftPct: 58, topPct: 48 },
     pathFraction: 0.64,
     introAudioKey: 'island.number_meadow',
-    activities: ['count_feed', 'pattern_bridge'],
+    activities: ['count_feed', 'pattern_bridge', 'bubble_pop'],
   },
   {
     id: 'wonder_woods',
@@ -74,6 +74,17 @@ export const ACTIVITIES: Record<ActivityId, ActivityMeta> = {
     stickerLabel: 'Sound Sorter',
     iconAsset: 'apple',
   },
+  flashlight_finder: {
+    id: 'flashlight_finder',
+    islandId: 'phonics_bay',
+    area: 'literacy',
+    engineType: 'flashlight_find',
+    title: 'Flashlight Finder',
+    subtitle: 'Shine the warm torch to find hidden letters in the dark',
+    stickerId: 'sticker_flashlight_finder',
+    stickerLabel: 'Night Explorer',
+    iconAsset: 'moon',
+  },
   count_feed: {
     id: 'count_feed',
     islandId: 'number_meadow',
@@ -95,6 +106,17 @@ export const ACTIVITIES: Record<ActivityId, ActivityMeta> = {
     stickerId: 'sticker_pattern_bridge',
     stickerLabel: 'Bridge Builder',
     iconAsset: 'star',
+  },
+  bubble_pop: {
+    id: 'bubble_pop',
+    islandId: 'number_meadow',
+    area: 'mathematics',
+    engineType: 'bubble_pop',
+    title: 'Bubble Pop Numbers',
+    subtitle: 'Pop the floating soap bubbles with the matching number',
+    stickerId: 'sticker_bubble_pop',
+    stickerLabel: 'Bubble Master',
+    iconAsset: 'fish',
   },
   feelings_mirror: {
     id: 'feelings_mirror',

@@ -440,6 +440,28 @@ const RAW_ENTRIES: AudioManifestEntry[] = [
     'Sort which ones are Living Things and which ones are Toys or Objects!',
     'Kelompokkan mana Makhluk Hidup dan mana Mainan atau Benda Mati!'
   ),
+
+  // New Tactile Mini-Games — Flashlight Finder & Bubble Pop Numbers
+  entry(
+    'phonics.flashlight.find',
+    'Shine the warm flashlight around the dark room and tap all three matching letters!',
+    'Geser lampu senter di kamar gelap, lalu ketuk tiga huruf yang cocok ya!'
+  ),
+  entry(
+    'phonics.flashlight.case',
+    'Shine the flashlight to find all three little lowercase letters hiding in the dark!',
+    'Geser lampu senter untuk menemukan tiga huruf kecil yang bersembunyi di kamar gelap!'
+  ),
+  entry(
+    'math.bubble.find',
+    'Pop all three floating soap bubbles that show the matching number!',
+    'Pecahkan tiga balon sabun yang angkanya cocok ya!'
+  ),
+  entry(
+    'math.bubble.sum',
+    'Add the numbers together, then pop all three matching soap bubbles!',
+    'Hitung dulu jumlahnya, lalu pecahkan tiga balon sabun dengan angka jawabannya!'
+  ),
 ];
 
 export const AUDIO_MANIFEST: Record<string, AudioManifestEntry> = Object.fromEntries(

@@ -38,8 +38,10 @@ export interface StorageAdapter {
 const VALID_ACTIVITY_IDS: ActivityId[] = [
   'sound_safari',
   'letter_basket',
+  'flashlight_finder',
   'count_feed',
   'pattern_bridge',
+  'bubble_pop',
   'feelings_mirror',
   'habitat_sort',
 ];

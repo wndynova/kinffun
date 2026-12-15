@@ -35,8 +35,14 @@ export const UI_COPY: Record<
     stageCompleteNote: (childName: string, stage: string) => string;
     starsShowcaseTitle: string;
     stickersShowcaseTitle: string;
+    boardShowcaseTitle: string;
     starsTab: string;
     stickersTab: string;
+    boardTab: string;
+    lettersBoardTitle: string;
+    numbersBoardTitle: string;
+    boardProgressLabel: (letters: number, totalLetters: number, numbers: number, totalNumbers: number) => string;
+    slowVoiceLabel: string;
     activitiesDoneLabel: (done: number, total: number) => string;
     stickersProgressLabel: (done: number, total: number) => string;
     stickerLockedHint: (activityTitle: string) => string;
@@ -85,6 +91,14 @@ export const UI_COPY: Record<
       patternFixed: string;
       patternGlow: string;
       patternTry: string;
+      flashlightHint: string;
+      flashlightFoundOne: (remaining: number) => string;
+      flashlightLit: (letter: string, word: string) => string;
+      flashlightGlow: string;
+      bubbleHint: string;
+      bubbleFoundOne: (remaining: number) => string;
+      bubbleDone: (value: string) => string;
+      bubbleGlow: string;
     };
   }
 > = {
@@ -115,8 +129,14 @@ export const UI_COPY: Record<
       `Bravo ${childName}! You completed all 3 islands in ${stage}!`,
     starsShowcaseTitle: 'Golden Stars',
     stickersShowcaseTitle: 'Sticker Achievements',
+    boardShowcaseTitle: 'ABC & 123 Board',
     starsTab: 'Stars',
-    stickersTab: 'Achievements',
+    stickersTab: 'Stickers',
+    boardTab: 'Board',
+    lettersBoardTitle: 'Letters Collected (ABC)',
+    numbersBoardTitle: 'Numbers Collected (1–12)',
+    boardProgressLabel: (l, tl, n, tn) => `${l}/${tl} Letters · ${n}/${tn} Numbers lit up`,
+    slowVoiceLabel: 'Slow',
     activitiesDoneLabel: (done, total) => `${done}/${total} games finished`,
     stickersProgressLabel: (done, total) => `${done} of ${total} stickers collected`,
     stickerLockedHint: (activityTitle) => `Finish ${activityTitle}`,
@@ -172,6 +192,16 @@ export const UI_COPY: Record<
       patternFixed: 'Bridge fixed! Well done!',
       patternGlow: 'Look at the glowing tile!',
       patternTry: 'Almost! Look closely at the pattern.',
+      flashlightHint: 'Move the light around the dark room and tap the hidden letters!',
+      flashlightFoundOne: (remaining) =>
+        remaining === 1 ? 'Awesome! 1 more letter to light up the room!' : `Great find! ${remaining} more to go!`,
+      flashlightLit: (letter, word) => `The lamp lit up! "${letter}" for ${word}!`,
+      flashlightGlow: 'Look at the glowing firefly letters!',
+      bubbleHint: 'Pop all 3 soap bubbles with the matching number!',
+      bubbleFoundOne: (remaining) =>
+        remaining === 1 ? 'Pop! Just 1 more bubble!' : `Pop! ${remaining} more bubbles to go!`,
+      bubbleDone: (value) => `Splash! You popped all 3 "${value}" bubbles!`,
+      bubbleGlow: 'Look at the glowing golden bubbles!',
     },
   },
   id: {
@@ -201,8 +231,14 @@ export const UI_COPY: Record<
       `Hebat sekali ${childName}! Kamu menamatkan semua 3 pulau di tahap ${stage}!`,
     starsShowcaseTitle: 'Bintang Emas',
     stickersShowcaseTitle: 'Koleksi Achievement',
+    boardShowcaseTitle: 'Papan ABC & 123',
     starsTab: 'Bintang',
-    stickersTab: 'Achievement',
+    stickersTab: 'Stiker',
+    boardTab: 'Papan',
+    lettersBoardTitle: 'Papan Huruf (ABC)',
+    numbersBoardTitle: 'Papan Angka (1–12)',
+    boardProgressLabel: (l, tl, n, tn) => `${l}/${tl} Huruf · ${n}/${tn} Angka menyala`,
+    slowVoiceLabel: 'Pelan',
     activitiesDoneLabel: (done, total) => `${done}/${total} game selesai`,
     stickersProgressLabel: (done, total) => `${done} dari ${total} stiker terkumpul`,
     stickerLockedHint: (activityTitle) => `Selesaikan ${activityTitle}`,
@@ -258,6 +294,16 @@ export const UI_COPY: Record<
       patternFixed: 'Yeay! Jembatannya sudah nyambung!',
       patternGlow: 'Coba lihat ubin yang bersinar ya!',
       patternTry: 'Hampir pas! Yuk perhatikan urutannya lagi.',
+      flashlightHint: 'Geser cahaya senter di kamar gelap lalu ketuk huruf yang cocok ya!',
+      flashlightFoundOne: (remaining) =>
+        remaining === 1 ? 'Hebat! Tinggal 1 huruf lagi supaya lampu menyala!' : `Asyik! Tinggal ${remaining} huruf lagi!`,
+      flashlightLit: (letter, word) => `Lampunya menyala! Huruf "${letter}" seperti ${word}!`,
+      flashlightGlow: 'Lihat huruf yang bersinar emas ya!',
+      bubbleHint: 'Pecahkan 3 balon sabun dengan angka yang cocok ya!',
+      bubbleFoundOne: (remaining) =>
+        remaining === 1 ? 'Plop! Tinggal 1 balon sabun lagi!' : `Plop! Tinggal ${remaining} balon lagi!`,
+      bubbleDone: (value) => `Hore! Semua 3 balon angka "${value}" berhasil dipecahkan!`,
+      bubbleGlow: 'Lihat balon sabun yang bersinar emas ya!',
     },
   },
 };
@@ -282,6 +328,11 @@ const ACTIVITY_ID_LABELS: Record<
     subtitle: 'Yuk masukkan gambar ke keranjang huruf yang pas!',
     stickerLabel: 'Pintar Huruf',
   },
+  flashlight_finder: {
+    title: 'Senter Huruf',
+    subtitle: 'Sorot kamar gelap pakai senter dan temukan huruf bersembunyi!',
+    stickerLabel: 'Penjelajah Malam',
+  },
   count_feed: {
     title: 'Kasih Makan Kelinci',
     subtitle: 'Ayo hitung sambil kasih makan kelinci lapar!',
@@ -291,6 +342,11 @@ const ACTIVITY_ID_LABELS: Record<
     title: 'Jembatan Pola',
     subtitle: 'Bantu sambung jembatan yang bolong, yuk!',
     stickerLabel: 'Jagoan Pola',
+  },
+  bubble_pop: {
+    title: 'Balon Sabun Angka',
+    subtitle: 'Pecahkan gelembung sabun dengan angka yang cocok!',
+    stickerLabel: 'Jagoan Balon',
   },
   feelings_mirror: {
     title: 'Tebak Perasaan',
@@ -433,6 +489,28 @@ export function localizeRound(
           : `Kasih Kelinci ${round.targetTotal} ${idItem} yuk!`,
       promptSubtitle: idPrompt,
       itemLabel: idItem,
+    };
+  }
+
+  if (round.kind === 'flashlight_find') {
+    const isCase = round.promptAudioKey === 'phonics.flashlight.case';
+    return {
+      ...round,
+      promptTitle: isCase
+        ? `Cari 3 huruf kecil "${round.targets.find((t) => t.isTarget)?.label ?? round.targetDisplay}" untuk ${round.targetDisplay}!`
+        : `Sorot senter & temukan 3 huruf "${round.targetDisplay}"!`,
+      promptSubtitle: idPrompt,
+    };
+  }
+
+  if (round.kind === 'bubble_pop') {
+    const isSum = round.promptAudioKey === 'math.bubble.sum';
+    return {
+      ...round,
+      promptTitle: isSum
+        ? `Hitung ${round.targetPromptBadge}, lalu pecahkan 3 balonnya!`
+        : `Pecahkan 3 balon sabun angka ${round.targetPromptBadge}!`,
+      promptSubtitle: idPrompt,
     };
   }
 

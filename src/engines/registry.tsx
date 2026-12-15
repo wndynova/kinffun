@@ -3,8 +3,10 @@ import type {
   ActivityId,
   ActivityRound,
   AvatarId,
+  BubblePopRound,
   CountFeedRound,
   DragSortRound,
+  FlashlightFindRound,
   Language,
   PatternRound,
   TapChoiceRound,
@@ -13,8 +15,10 @@ import type { AudioManager } from '../audio/AudioManager';
 import { TapChoiceEngine } from './TapChoiceEngine';
 import { DragSortEngine } from './DragSortEngine';
 import { LetterBasketGame } from './LetterBasketGame';
+import { FlashlightEngine } from './FlashlightEngine';
 import { CountDragEngine } from './CountDragEngine';
 import { PatternEngine } from './PatternEngine';
+import { BubblePopEngine } from './BubblePopEngine';
 
 export interface ActivityEngineProps {
   title: string;
@@ -40,11 +44,17 @@ export const ACTIVITY_REGISTRY: Record<ActivityId, ActivityRenderer> = {
   letter_basket: (props) => (
     <LetterBasketGame {...props} rounds={props.rounds as DragSortRound[]} />
   ),
+  flashlight_finder: (props) => (
+    <FlashlightEngine {...props} rounds={props.rounds as FlashlightFindRound[]} />
+  ),
   count_feed: (props) => (
     <CountDragEngine {...props} rounds={props.rounds as CountFeedRound[]} />
   ),
   pattern_bridge: (props) => (
     <PatternEngine {...props} rounds={props.rounds as PatternRound[]} />
+  ),
+  bubble_pop: (props) => (
+    <BubblePopEngine {...props} rounds={props.rounds as BubblePopRound[]} />
   ),
   feelings_mirror: (props) => (
     <TapChoiceEngine {...props} theme="story" rounds={props.rounds as TapChoiceRound[]} />

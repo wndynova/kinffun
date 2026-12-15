@@ -14,8 +14,10 @@ import type { ActivityId, Stage, CountFeedRound, TapChoiceRound } from '../types
 const ALL_ACTIVITIES: ActivityId[] = [
   'sound_safari',
   'letter_basket',
+  'flashlight_finder',
   'count_feed',
   'pattern_bridge',
+  'bubble_pop',
   'feelings_mirror',
   'habitat_sort',
 ];
@@ -23,10 +25,10 @@ const ALL_ACTIVITIES: ActivityId[] = [
 const ALL_STAGES: Stage[] = ['EY1', 'EY2', 'EY3'];
 
 describe('Cambridge Early Years Curriculum Integrity', () => {
-  it('defines all 3 Cambridge islands and 6 activities with valid area mappings', () => {
+  it('defines all 3 Cambridge islands and 8 activities with valid area mappings', () => {
     expect(ISLANDS).toHaveLength(3);
     expect(ISLANDS.map((i) => i.id)).toEqual(['phonics_bay', 'number_meadow', 'wonder_woods']);
-    expect(Object.keys(ACTIVITIES)).toHaveLength(6);
+    expect(Object.keys(ACTIVITIES)).toHaveLength(8);
 
     for (const island of ISLANDS) {
       for (const actId of island.activities) {
@@ -121,8 +123,8 @@ describe('Cambridge Early Years Curriculum Integrity', () => {
     expect(isActivityUnlocked('letter_basket', step1Done)).toBe(true);
     expect(isIslandUnlocked('number_meadow', step1Done)).toBe(false);
 
-    // After finishing both activities of island 1: island 2 + its step 1 unlock, step 2 & island 3 stay locked
-    const island1Done: ActivityId[] = ['sound_safari', 'letter_basket'];
+    // After finishing all 3 activities of island 1: island 2 + its step 1 unlock, step 2 & island 3 stay locked
+    const island1Done: ActivityId[] = ['sound_safari', 'letter_basket', 'flashlight_finder'];
     expect(isIslandCompleted('phonics_bay', island1Done)).toBe(true);
     expect(isIslandUnlocked('number_meadow', island1Done)).toBe(true);
     expect(isActivityUnlocked('count_feed', island1Done)).toBe(true);
@@ -133,8 +135,10 @@ describe('Cambridge Early Years Curriculum Integrity', () => {
     const island2Done: ActivityId[] = [
       'sound_safari',
       'letter_basket',
+      'flashlight_finder',
       'count_feed',
       'pattern_bridge',
+      'bubble_pop',
     ];
     expect(isIslandUnlocked('wonder_woods', island2Done)).toBe(true);
     expect(isActivityUnlocked('feelings_mirror', island2Done)).toBe(true);

@@ -105,8 +105,10 @@ export function TapChoiceEngine({
       title={title}
       currentRound={roundIdx}
       totalRounds={rounds.length}
+      language={language}
       onBack={onBack}
       onReplayAudio={() => void audio.play(round.promptAudioKey)}
+      onReplaySlowAudio={() => void audio.play(round.promptAudioKey, { slow: true })}
       onHint={() => {
         setMisses((m) => Math.max(m, 2));
         setFeedback(gCopy.lookGlow);

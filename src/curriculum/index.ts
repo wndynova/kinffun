@@ -1,7 +1,7 @@
 import type { ActivityId, ActivityRound, IslandId, Stage } from '../types/kinffun';
 import { ACTIVITIES, ISLANDS } from './islands';
-import { LETTER_BASKET_BANK, SOUND_SAFARI_BANK } from './phonics';
-import { COUNT_FEED_BANK, PATTERN_BRIDGE_BANK } from './math';
+import { FLASHLIGHT_FINDER_BANK, LETTER_BASKET_BANK, SOUND_SAFARI_BANK } from './phonics';
+import { BUBBLE_POP_BANK, COUNT_FEED_BANK, PATTERN_BRIDGE_BANK } from './math';
 import { FEELINGS_MIRROR_BANK, HABITAT_SORT_BANK } from './world';
 
 export { ISLANDS, ACTIVITIES };
@@ -50,10 +50,14 @@ export function getActivityBank(activityId: ActivityId, stage: Stage): ActivityR
       return SOUND_SAFARI_BANK[stage];
     case 'letter_basket':
       return LETTER_BASKET_BANK[stage];
+    case 'flashlight_finder':
+      return FLASHLIGHT_FINDER_BANK[stage];
     case 'count_feed':
       return COUNT_FEED_BANK[stage];
     case 'pattern_bridge':
       return PATTERN_BRIDGE_BANK[stage];
+    case 'bubble_pop':
+      return BUBBLE_POP_BANK[stage];
     case 'feelings_mirror':
       return FEELINGS_MIRROR_BANK[stage];
     case 'habitat_sort':

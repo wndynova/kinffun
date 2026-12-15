@@ -84,6 +84,18 @@
     "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
   },
   {
+    "key": "math.bubble.find",
+    "outputFile": "public/audio/id/math.bubble.find.mp3",
+    "text": "Pecahkan tiga balon sabun yang angkanya cocok ya!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "math.bubble.sum",
+    "outputFile": "public/audio/id/math.bubble.sum.mp3",
+    "text": "Hitung dulu jumlahnya, lalu pecahkan tiga balon sabun dengan angka jawabannya!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
     "key": "math.count.1",
     "outputFile": "public/audio/id/math.count.1.mp3",
     "text": "Kasih kelinci 1 wortel yuk, lalu tekan Cek Yuk!",
@@ -351,6 +363,18 @@
     "key": "phonics.f.prompt",
     "outputFile": "public/audio/id/phonics.f.prompt.mp3",
     "text": "Dengarkan baik-baik: fff, fff! Ketuk gambar yang bunyi awalnya seperti Fish!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.flashlight.case",
+    "outputFile": "public/audio/id/phonics.flashlight.case.mp3",
+    "text": "Geser lampu senter untuk menemukan tiga huruf kecil yang bersembunyi di kamar gelap!",
+    "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
+  },
+  {
+    "key": "phonics.flashlight.find",
+    "outputFile": "public/audio/id/phonics.flashlight.find.mp3",
+    "text": "Geser lampu senter di kamar gelap, lalu ketuk tiga huruf yang cocok ya!",
     "tone": "Suara guru TK Bahasa Indonesia yang hangat, pelan, dan ceria untuk usia 3-6 tahun"
   },
   {

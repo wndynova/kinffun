@@ -47,6 +47,13 @@ describe('BadgeShowcaseModal', () => {
     expect(screen.getByTestId('sticker-item-sound_safari')).toHaveAttribute('data-unlocked', 'true');
     expect(screen.getByTestId('sticker-item-letter_basket')).toHaveAttribute('data-unlocked', 'false');
 
+    // Switch to ABC & 123 Board tab — Sound Safari lights up A-D while F and numbers remain unlit
+    fireEvent.click(screen.getByTestId('showcase-tab-board'));
+    expect(screen.getByTestId('abc-123-board')).toBeInTheDocument();
+    expect(screen.getByTestId('board-letter-A')).toHaveAttribute('data-lit', 'true');
+    expect(screen.getByTestId('board-letter-F')).toHaveAttribute('data-lit', 'false');
+    expect(screen.getByTestId('board-number-1')).toHaveAttribute('data-lit', 'false');
+
     // Close button works
     fireEvent.click(screen.getByRole('button', { name: /tutup/i }));
     expect(onClose).toHaveBeenCalledTimes(1);

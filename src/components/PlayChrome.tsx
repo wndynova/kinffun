@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react';
+import type { Language } from '../types/kinffun';
+import { UI_COPY } from '../i18n/translations';
 import { BackIcon, SpeakerIcon } from './HudIcons';
 
 export type PeekingMascotKind = 'elephant' | 'owl' | 'bunny';
@@ -7,8 +9,10 @@ interface PlayChromeProps {
   title: string;
   currentRound: number; // 0-indexed
   totalRounds: number;
+  language?: Language;
   onBack: () => void;
   onReplayAudio: () => void;
+  onReplaySlowAudio?: () => void;
   onHint?: () => void;
   mascot?: PeekingMascotKind;
   feedbackText?: string;
@@ -147,8 +151,10 @@ export function PlayChrome({
   title,
   currentRound,
   totalRounds,
+  language = 'en',
   onBack,
   onReplayAudio,
+  onReplaySlowAudio,
   onHint,
   feedbackText,
   children,
@@ -156,6 +162,7 @@ export function PlayChrome({
   const safeTotal = Math.max(1, totalRounds);
   const displayStep = Math.min(safeTotal, currentRound + 1);
   const fillPct = Math.max(12, Math.round((displayStep / safeTotal) * 100));
+  const slowLabel = UI_COPY[language].slowVoiceLabel;
 
   return (
     <div className="min-h-[100dvh] w-full screen3-bg relative overflow-hidden flex flex-col justify-between px-4 pt-4 pb-3 sm:py-5">
@@ -205,14 +212,41 @@ export function PlayChrome({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={onReplayAudio}
-            aria-label="Replay Voice"
-            className="screen3-pill min-w-[56px] min-h-[56px] rounded-full flex items-center justify-center text-[#F1485B] transition active:scale-95"
-          >
-            <SpeakerIcon className="w-6 h-6" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onReplaySlowAudio && (
+              <button
+                type="button"
+                data-testid="slow-audio-btn"
+                onClick={onReplaySlowAudio}
+                aria-label={`Play Voice ${slowLabel}`}
+                title={`Play Voice ${slowLabel}`}
+                className="screen3-pill min-h-[48px] px-3 rounded-full flex items-center justify-center gap-1 text-[#0369A1] text-xs font-extrabold transition active:scale-95"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>{slowLabel}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onReplayAudio}
+              aria-label="Replay Voice"
+              className="screen3-pill min-w-[56px] min-h-[56px] rounded-full flex items-center justify-center text-[#F1485B] transition active:scale-95"
+            >
+              <SpeakerIcon className="w-6 h-6" />
+            </button>
+          </div>
         </header>
 
         {/* Subtle Activity Title Pill */}

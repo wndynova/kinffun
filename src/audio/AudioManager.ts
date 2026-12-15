@@ -3,10 +3,15 @@ import { AUDIO_MANIFEST } from './manifest';
 
 export interface AudioElementLike {
   currentTime: number;
+  playbackRate?: number;
   play(): Promise<void>;
   pause(): void;
   onended?: ((ev: Event) => unknown) | null;
   onerror?: ((ev: Event | string) => unknown) | null;
+}
+
+export interface PlayAudioOptions {
+  slow?: boolean;
 }
 
 export interface SpeechSynthLike {
@@ -101,7 +106,7 @@ export class AudioManager {
     }
   }
 
-  async play(audioKey: string): Promise<void> {
+  async play(audioKey: string, options: PlayAudioOptions = {}): Promise<void> {
     this.stop();
     const seq = this.playSeq;
     const entry = AUDIO_MANIFEST[audioKey];
@@ -109,9 +114,10 @@ export class AudioManager {
 
     const lang = this.language;
     const fallbackText = lang === 'id' ? entry.id.ttsFallbackText : entry.ttsFallbackText;
+    const isSlow = Boolean(options.slow);
 
     if (this.audioSource === 'tts_only') {
-      this.speakFallback(fallbackText, lang);
+      this.speakFallback(fallbackText, lang, undefined, isSlow);
       return;
     }
 
@@ -120,6 +126,7 @@ export class AudioManager {
     let el: AudioElementLike | null = null;
     try {
       el = this.audioFactory(src);
+      el.playbackRate = isSlow ? 0.78 : 1;
       this.activeAudio = el;
       await el.play();
       if (seq !== this.playSeq) {
@@ -136,7 +143,7 @@ export class AudioManager {
         this.activeAudio = null;
       }
       if (this.audioSource === 'auto') {
-        this.speakFallback(fallbackText, lang);
+        this.speakFallback(fallbackText, lang, undefined, isSlow);
       }
     }
   }
@@ -224,7 +231,8 @@ export class AudioManager {
   private speakFallback(
     text: string,
     lang: Language,
-    onDone?: () => void
+    onDone?: () => void,
+    slow = false
   ): void {
     if (!this.speechSynth) {
       onDone?.();
@@ -249,7 +257,7 @@ export class AudioManager {
 
       const utterance = new UtteranceCtor(text);
       utterance.lang = targetLang;
-      utterance.rate = 0.9;
+      utterance.rate = slow ? 0.68 : 0.9;
       utterance.pitch = 1.08;
       if (onDone) {
         utterance.onend = onDone;

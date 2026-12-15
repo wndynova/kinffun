@@ -214,4 +214,18 @@ describe('AudioManager & VoiceStudio Manifest', () => {
 
     vi.useRealTimers();
   });
+
+  it('applies slower playbackRate (0.78) for MP3 and slower speech rate (0.68) for TTS when slow option is set', async () => {
+    const { factory, created } = createMockAudio(false);
+    const synth = createMockSynth();
+    const mgr = new AudioManager({ audioFactory: factory, speechSynth: synth });
+
+    await mgr.play('phonics.a.prompt', { slow: true });
+    expect(created[0].playbackRate).toBe(0.78);
+
+    mgr.setSettings('tts_only', true, 'id');
+    await mgr.play('phonics.a.prompt', { slow: true });
+    const spokenUtterance = (synth.speak as ReturnType<typeof vi.fn>).mock.calls[0][0] as SpeechSynthesisUtterance;
+    expect(spokenUtterance.rate).toBe(0.68);
+  });
 });

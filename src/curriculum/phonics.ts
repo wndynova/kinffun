@@ -1,4 +1,10 @@
-import type { DragSortRound, Stage, TapChoiceRound } from '../types/kinffun';
+import type {
+  AssetKey,
+  DragSortRound,
+  FlashlightFindRound,
+  Stage,
+  TapChoiceRound,
+} from '../types/kinffun';
 
 export const SOUND_SAFARI_BANK: Record<Stage, TapChoiceRound[]> = {
   EY1: [
@@ -520,5 +526,87 @@ export const LETTER_BASKET_BANK: Record<Stage, DragSortRound[]> = {
         { id: 'i3', label: 'Cat', assetKey: 'cat', targetZoneId: null },
       ],
     },
+  ],
+};
+
+const FLASHLIGHT_SLOTS: Array<[number, number]> = [
+  [18, 28],
+  [50, 24],
+  [82, 30],
+  [22, 68],
+  [52, 62],
+  [80, 72],
+];
+
+function makeFlashlightRound(
+  id: string,
+  targetDisplay: string,
+  hiddenTargetLabel: string,
+  distractors: [string, string, string],
+  clueWord: string,
+  clueAssetKey: AssetKey,
+  matchCase = false
+): FlashlightFindRound {
+  const labels: Array<{ label: string; isTarget: boolean }> = [
+    { label: hiddenTargetLabel, isTarget: true },
+    { label: distractors[0], isTarget: false },
+    { label: hiddenTargetLabel, isTarget: true },
+    { label: distractors[1], isTarget: false },
+    { label: distractors[2], isTarget: false },
+    { label: hiddenTargetLabel, isTarget: true },
+  ];
+  // Rotate positions deterministically by round id hash so targets vary across the room
+  const shift = id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % FLASHLIGHT_SLOTS.length;
+
+  return {
+    kind: 'flashlight_find',
+    id,
+    promptAudioKey: matchCase ? 'phonics.flashlight.case' : 'phonics.flashlight.find',
+    promptTitle: matchCase
+      ? `Find lowercase "${hiddenTargetLabel}" for ${targetDisplay}!`
+      : `Shine the torch to find 3 "${targetDisplay}"s!`,
+    promptSubtitle: matchCase
+      ? `Move the light to find 3 little "${hiddenTargetLabel}" letters like ${clueWord}.`
+      : `Move the light across the dark room and tap every "${targetDisplay}" like ${clueWord}!`,
+    targetDisplay,
+    clueWord,
+    clueAssetKey,
+    targets: labels.map((item, idx) => {
+      const [xPct, yPct] = FLASHLIGHT_SLOTS[(idx + shift) % FLASHLIGHT_SLOTS.length];
+      return {
+        id: `${id}-t${idx + 1}`,
+        label: item.label,
+        isTarget: item.isTarget,
+        xPct,
+        yPct,
+      };
+    }),
+  };
+}
+
+export const FLASHLIGHT_FINDER_BANK: Record<Stage, FlashlightFindRound[]> = {
+  EY1: [
+    makeFlashlightRound('ff-ey1-a', 'A', 'A', ['B', 'O', 'M'], 'Apple', 'apple'),
+    makeFlashlightRound('ff-ey1-b', 'B', 'B', ['D', 'A', 'S'], 'Ball', 'ball'),
+    makeFlashlightRound('ff-ey1-c', 'C', 'C', ['O', 'M', 'A'], 'Cat', 'cat'),
+    makeFlashlightRound('ff-ey1-d', 'D', 'D', ['B', 'C', 'S'], 'Dog', 'dog'),
+    makeFlashlightRound('ff-ey1-m', 'M', 'M', ['S', 'A', 'D'], 'Moon', 'moon'),
+    makeFlashlightRound('ff-ey1-s', 'S', 'S', ['C', 'B', 'M'], 'Sun', 'sun'),
+  ],
+  EY2: [
+    makeFlashlightRound('ff-ey2-f', 'F', 'F', ['E', 'P', 'T'], 'Fish', 'fish'),
+    makeFlashlightRound('ff-ey2-l', 'L', 'L', ['I', 'T', 'E'], 'Lion', 'star'),
+    makeFlashlightRound('ff-ey2-p', 'P', 'P', ['B', 'R', 'D'], 'Puppy', 'dog'),
+    makeFlashlightRound('ff-ey2-t', 'T', 'T', ['L', 'F', 'I'], 'Tiger', 'cat'),
+    makeFlashlightRound('ff-ey2-n', 'N', 'N', ['M', 'H', 'R'], 'Night', 'moon'),
+    makeFlashlightRound('ff-ey2-r', 'R', 'R', ['P', 'B', 'N'], 'Rainbow', 'sun'),
+  ],
+  EY3: [
+    makeFlashlightRound('ff-ey3-a', 'A', 'a', ['o', 'e', 'c'], 'Apple', 'apple', true),
+    makeFlashlightRound('ff-ey3-b', 'B', 'b', ['d', 'p', 'h'], 'Ball', 'ball', true),
+    makeFlashlightRound('ff-ey3-d', 'D', 'd', ['b', 'p', 'a'], 'Dog', 'dog', true),
+    makeFlashlightRound('ff-ey3-f', 'F', 'f', ['t', 'l', 'r'], 'Fish', 'fish', true),
+    makeFlashlightRound('ff-ey3-m', 'M', 'm', ['n', 'w', 'u'], 'Moon', 'moon', true),
+    makeFlashlightRound('ff-ey3-s', 'S', 's', ['c', 'z', 'o'], 'Sun', 'sun', true),
   ],
 };

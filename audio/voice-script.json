@@ -84,6 +84,18 @@
     "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
   },
   {
+    "key": "math.bubble.find",
+    "outputFile": "public/audio/en/math.bubble.find.mp3",
+    "text": "Pop all three floating soap bubbles that show the matching number!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "math.bubble.sum",
+    "outputFile": "public/audio/en/math.bubble.sum.mp3",
+    "text": "Add the numbers together, then pop all three matching soap bubbles!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
     "key": "math.count.1",
     "outputFile": "public/audio/en/math.count.1.mp3",
     "text": "Give the bunny 1 carrot, then press Check!",
@@ -352,6 +364,18 @@
     "outputFile": "public/audio/en/phonics.f.prompt.mp3",
     "text": "Listen carefully: fff, fff! Tap the picture that starts with fff!",
     "tone": "Clear synthetic phonics /f/ sound"
+  },
+  {
+    "key": "phonics.flashlight.case",
+    "outputFile": "public/audio/en/phonics.flashlight.case.mp3",
+    "text": "Shine the flashlight to find all three little lowercase letters hiding in the dark!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
+  },
+  {
+    "key": "phonics.flashlight.find",
+    "outputFile": "public/audio/en/phonics.flashlight.find.mp3",
+    "text": "Shine the warm flashlight around the dark room and tap all three matching letters!",
+    "tone": "Warm, slow, cheerful British/neutral English teacher voice for ages 3-6"
   },
   {
     "key": "phonics.m.prompt",

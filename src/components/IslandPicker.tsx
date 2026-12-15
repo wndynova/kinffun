@@ -74,6 +74,14 @@ const ACTIVITY_CARD_THEMES: Record<ActivityId, ActivityCardTheme> = {
     pillText: '#B45309',
     tiltClass: 'rotate-3 group-hover:-rotate-3',
   },
+  flashlight_finder: {
+    id: 'midnight-torch',
+    bannerBg: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+    ctaClass: 'candy-purple',
+    ringColor: '#A78BFA',
+    pillText: '#5B21B6',
+    tiltClass: '-rotate-3 group-hover:rotate-3',
+  },
   count_feed: {
     id: 'meadow-bunny',
     bannerBg: 'linear-gradient(135deg, #74E06B 0%, #34B764 100%)',
@@ -89,6 +97,14 @@ const ACTIVITY_CARD_THEMES: Record<ActivityId, ActivityCardTheme> = {
     ringColor: '#38BDF8',
     pillText: '#0369A1',
     tiltClass: 'rotate-3 group-hover:-rotate-3',
+  },
+  bubble_pop: {
+    id: 'soap-bubbles',
+    bannerBg: 'linear-gradient(135deg, #38BDF8 0%, #F472B6 100%)',
+    ctaClass: 'candy-pink',
+    ringColor: '#F472B6',
+    pillText: '#BE185D',
+    tiltClass: '-rotate-3 group-hover:rotate-3',
   },
   feelings_mirror: {
     id: 'story-twilight',
@@ -134,6 +150,26 @@ function CardHeaderScene({ activityId }: { activityId: ActivityId }) {
             <circle cx="218" cy="30" r="10" />
           </g>
           <path d="M 0 74 Q 130 48 260 74 L 260 96 L 0 96 Z" fill="#FCF9EE" />
+        </svg>
+      );
+    case 'flashlight_finder':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 260 96" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none">
+          <circle cx="195" cy="36" r="28" fill="#FEF08A" opacity="0.28" className="anim-ripple" />
+          <circle cx="195" cy="36" r="14" fill="#FEF08A" opacity="0.55" />
+          <circle cx="44" cy="24" r="3" fill="#FFFFFF" className="anim-twinkle" />
+          <circle cx="76" cy="40" r="2.5" fill="#FEF08A" className="anim-twinkle" style={{ animationDelay: '0.5s' }} />
+          <circle cx="128" cy="20" r="3" fill="#FFFFFF" className="anim-twinkle" style={{ animationDelay: '0.9s' }} />
+          <path d="M 0 74 Q 130 50 260 74 L 260 96 L 0 96 Z" fill="#FCF9EE" />
+        </svg>
+      );
+    case 'bubble_pop':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 260 96" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none">
+          <circle cx="48" cy="34" r="13" fill="#FFFFFF" opacity="0.35" stroke="#FFFFFF" strokeWidth="2" className="anim-bubble" />
+          <circle cx="204" cy="30" r="15" fill="#FFFFFF" opacity="0.32" stroke="#FFFFFF" strokeWidth="2" className="anim-bubble" style={{ animationDelay: '0.6s' }} />
+          <circle cx="172" cy="48" r="9" fill="#FFFFFF" opacity="0.4" className="anim-bubble" style={{ animationDelay: '1.1s' }} />
+          <path d="M 0 74 Q 130 50 260 74 L 260 96 L 0 96 Z" fill="#FCF9EE" />
         </svg>
       );
     case 'count_feed':
@@ -266,7 +302,11 @@ export function IslandPicker({
         <ellipse cx="534" cy="126" rx="26" ry="16" fill="#7FA82E" />
       </svg>
 
-      <div className="relative z-10 max-w-2xl w-full mx-auto flex-1 flex flex-col gap-5">
+      <div
+        className={`relative z-10 w-full mx-auto flex-1 flex flex-col gap-5 ${
+          island.activities.length >= 3 ? 'max-w-4xl' : 'max-w-2xl'
+        }`}
+      >
         {/* Clean Floating White Pill Top HUD */}
         <header className="flex items-center justify-between gap-2.5">
           <button
@@ -356,8 +396,14 @@ export function IslandPicker({
           </div>
         </section>
 
-        {/* 2 Playful Toy-Box Activity Cards (Non-Rigid, Expressive, Per-Game Theme) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 my-auto pb-4">
+        {/* Playful Toy-Box Activity Cards (Non-Rigid, Expressive, Per-Game Theme) */}
+        <div
+          className={`grid gap-5 my-auto pb-4 ${
+            island.activities.length >= 3
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              : 'grid-cols-1 sm:grid-cols-2'
+          }`}
+        >
           {island.activities.map((activityId, idx) => {
             const act = localizeActivity(ACTIVITIES[activityId], language);
             const cardTheme = ACTIVITY_CARD_THEMES[activityId];

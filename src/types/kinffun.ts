@@ -7,12 +7,20 @@ export type IslandId = 'phonics_bay' | 'number_meadow' | 'wonder_woods';
 export type ActivityId =
   | 'sound_safari'
   | 'letter_basket'
+  | 'flashlight_finder'
   | 'count_feed'
   | 'pattern_bridge'
+  | 'bubble_pop'
   | 'feelings_mirror'
   | 'habitat_sort';
 
-export type EngineType = 'tap_choice' | 'drag_sort' | 'count_drag' | 'pattern';
+export type EngineType =
+  | 'tap_choice'
+  | 'drag_sort'
+  | 'count_drag'
+  | 'pattern'
+  | 'flashlight_find'
+  | 'bubble_pop';
 
 export type AudioSourceMode = 'auto' | 'voicestudio_only' | 'tts_only';
 
@@ -106,7 +114,7 @@ export interface IslandMeta {
   mapPosition: { leftPct: number; topPct: number };
   pathFraction: number;
   introAudioKey: string;
-  activities: [ActivityId, ActivityId];
+  activities: ActivityId[];
 }
 
 export interface ActivityMeta {
@@ -195,8 +203,50 @@ export interface PatternRound {
   options: Array<PatternTile & { isCorrect: boolean }>;
 }
 
+export interface FlashlightTarget {
+  id: string;
+  label: string;
+  isTarget: boolean;
+  xPct: number; // 14..86
+  yPct: number; // 18..82
+}
+
+export interface FlashlightFindRound {
+  kind: 'flashlight_find';
+  id: string;
+  promptAudioKey: string;
+  promptTitle: string;
+  promptSubtitle: string;
+  targetDisplay: string;
+  clueWord: string;
+  clueAssetKey: AssetKey;
+  targets: FlashlightTarget[];
+}
+
+export interface BubbleItem {
+  id: string;
+  label: string;
+  isTarget: boolean;
+  xPct: number;
+  yPct: number;
+  tintHex: string;
+}
+
+export interface BubblePopRound {
+  kind: 'bubble_pop';
+  id: string;
+  promptAudioKey: string;
+  promptTitle: string;
+  promptSubtitle: string;
+  targetPromptBadge: string; // e.g. '3' or '2 + 3'
+  targetValue: string; // e.g. '3' or '5'
+  bubbles: BubbleItem[];
+}
+
 export type ActivityRound =
   | TapChoiceRound
   | DragSortRound
   | CountFeedRound
-  | PatternRound;
+  | PatternRound
+  | FlashlightFindRound
+  | BubblePopRound;

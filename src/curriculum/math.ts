@@ -1,4 +1,4 @@
-import type { CountFeedRound, PatternRound, Stage } from '../types/kinffun';
+import type { BubblePopRound, CountFeedRound, PatternRound, Stage } from '../types/kinffun';
 
 export const COUNT_FEED_BANK: Record<Stage, CountFeedRound[]> = {
   EY1: [
@@ -503,5 +503,84 @@ export const PATTERN_BRIDGE_BANK: Record<Stage, PatternRound[]> = {
         { ...numTile(7, '#FEE2E2'), isCorrect: false },
       ],
     },
+  ],
+};
+
+const BUBBLE_POSITIONS: Array<[number, number, string]> = [
+  [18, 26, '#FF80AB'],
+  [50, 22, '#60A5FA'],
+  [82, 28, '#A78BFA'],
+  [22, 62, '#38BDF8'],
+  [52, 58, '#F472B6'],
+  [80, 64, '#FB923C'],
+];
+
+function makeBubbleRound(
+  id: string,
+  targetPromptBadge: string,
+  targetValue: string,
+  distractors: [string, string, string],
+  isSum = false
+): BubblePopRound {
+  const raw = [
+    { label: targetValue, isTarget: true },
+    { label: distractors[0], isTarget: false },
+    { label: targetValue, isTarget: true },
+    { label: distractors[1], isTarget: false },
+    { label: distractors[2], isTarget: false },
+    { label: targetValue, isTarget: true },
+  ];
+  const shift = id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % BUBBLE_POSITIONS.length;
+
+  return {
+    kind: 'bubble_pop',
+    id,
+    promptAudioKey: isSum ? 'math.bubble.sum' : 'math.bubble.find',
+    promptTitle: isSum
+      ? `Solve ${targetPromptBadge} and pop 3 bubbles!`
+      : `Pop 3 bubbles with number ${targetPromptBadge}!`,
+    promptSubtitle: isSum
+      ? `Find the answer to ${targetPromptBadge}, then pop all 3 matching bubbles!`
+      : `Tap every soap bubble showing ${targetPromptBadge}!`,
+    targetPromptBadge,
+    targetValue,
+    bubbles: raw.map((item, idx) => {
+      const [xPct, yPct, tintHex] = BUBBLE_POSITIONS[(idx + shift) % BUBBLE_POSITIONS.length];
+      return {
+        id: `${id}-b${idx + 1}`,
+        label: item.label,
+        isTarget: item.isTarget,
+        xPct,
+        yPct,
+        tintHex,
+      };
+    }),
+  };
+}
+
+export const BUBBLE_POP_BANK: Record<Stage, BubblePopRound[]> = {
+  EY1: [
+    makeBubbleRound('bp-ey1-1', '1', '1', ['2', '4', '5']),
+    makeBubbleRound('bp-ey1-2', '2', '2', ['1', '3', '5']),
+    makeBubbleRound('bp-ey1-3', '3', '3', ['1', '2', '6']),
+    makeBubbleRound('bp-ey1-4', '4', '4', ['2', '3', '6']),
+    makeBubbleRound('bp-ey1-5', '5', '5', ['2', '4', '6']),
+    makeBubbleRound('bp-ey1-6', '6', '6', ['3', '4', '5']),
+  ],
+  EY2: [
+    makeBubbleRound('bp-ey2-5', '5', '5', ['3', '6', '8']),
+    makeBubbleRound('bp-ey2-6', '6', '6', ['5', '8', '9']),
+    makeBubbleRound('bp-ey2-7', '7', '7', ['4', '6', '9']),
+    makeBubbleRound('bp-ey2-8', '8', '8', ['6', '7', '10']),
+    makeBubbleRound('bp-ey2-9', '9', '9', ['6', '7', '8']),
+    makeBubbleRound('bp-ey2-10', '10', '10', ['7', '8', '9']),
+  ],
+  EY3: [
+    makeBubbleRound('bp-ey3-5', '2 + 3', '5', ['4', '6', '7'], true),
+    makeBubbleRound('bp-ey3-6', '2 + 4', '6', ['5', '7', '8'], true),
+    makeBubbleRound('bp-ey3-7', '3 + 4', '7', ['6', '8', '9'], true),
+    makeBubbleRound('bp-ey3-8', '4 + 4', '8', ['6', '7', '9'], true),
+    makeBubbleRound('bp-ey3-9', '5 + 4', '9', ['7', '8', '10'], true),
+    makeBubbleRound('bp-ey3-10', '6 + 4', '10', ['8', '9', '11'], true),
   ],
 };
